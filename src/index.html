@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Электронный дневник</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Верхняя металлическая панель -->
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <div class="app-badge">
+        <span class="app-icon" id="appHeaderIcon"></span>
+        <div class="app-titles">
+          <h1>Дневник</h1>
+          <span class="subtitle" id="hwSummary">Загрузка...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="segmented-control">
+        <button class="seg-btn" id="prevWeekBtn" title="Предыдущая неделя">◀</button>
+        <button class="seg-btn seg-center" id="todayBtn" title="Вернуться на текущую неделю">
+          <span id="weekRangeLabel">Неделя</span>
+          <span class="parity-pill" id="weekParityBadge">Нечетная</span>
+        </button>
+        <button class="seg-btn" id="nextWeekBtn" title="Следующая неделя">▶</button>
+      </div>
+      <button class="metal-btn" id="flipParityBtn" title="Поменять четность текущей недели">
+        ⇄ Четность
+      </button>
+    </div>
+
+    <!-- Вертикальные три точки: Пара / Расписание -->
+    <div class="toolbar-right">
+      <div class="kebab-wrap" id="kebabWrap">
+        <button class="kebab-btn" id="kebabBtn" title="Добавить пары" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="kebab-menu hidden" id="kebabMenu">
+          <button type="button" class="kebab-item" id="menuSingleAddBtn">
+            <span class="kebab-emoji" id="menuIconSingle"></span>
+            <span>Пара</span>
+          </button>
+          <button type="button" class="kebab-item" id="menuBatchAddBtn">
+            <span class="kebab-emoji" id="menuIconBatch"></span>
+            <span>Расписание</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная сетка расписания -->
+  <main class="workspace">
+    <div class="schedule-grid" id="scheduleGrid"></div>
+  </main>
+
+  <!-- МОДАЛКА 1: Карточка предмета -->
+  <div class="modal-backdrop hidden" id="lessonModalBackdrop">
+    <div class="skeuo-modal" id="lessonModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="modalSubjectEmoji"></span>
+          <span class="type-pill" id="modalTypeBadge">л.</span>
+          <div>
+            <h2 id="modalSubjectTitle">Предмет</h2>
+            <div class="modal-meta" id="modalDateInfo">Понедельник • 08:30–10:00</div>
+          </div>
+        </div>
+        <button class="close-orb" id="closeLessonModalBtn" title="Закрыть">✕</button>
+      </div>
+
+      <div class="modal-paper-body">
+        <!-- Сложность -->
+        <section class="inset-panel difficulty-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Уровень сложности дисциплины</span>
+            <span class="difficulty-verdict" id="modalDifficultyLabel">★★★ Проблемно</span>
+          </div>
+          <div class="star-picker" id="modalStarPicker"></div>
+        </section>
+
+        <!-- Посещаемость -->
+        <section class="inset-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Посещаемость на <strong id="modalAttendanceDate"></strong></span>
+            <span class="attendance-stats" id="modalAttendanceStats"></span>
+          </div>
+          <div class="attendance-buttons">
+            <button class="att-btn att-present" data-status="present">✓ Был</button>
+            <button class="att-btn att-absent" data-status="absent">✕ Прогулял</button>
+            <button class="att-btn att-sick" data-status="sick">✚ Болел</button>
+            <button class="att-btn att-clear" data-status="none" title="Сбросить отметку">Сброс</button>
+          </div>
+        </section>
+
+        <!-- Домашние задания -->
+        <section class="inset-panel hw-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Домашние задания по предмету</span>
+            <span class="hw-counter" id="modalHwCounter"></span>
+          </div>
+          <form class="hw-add-form" id="hwAddForm">
+            <input type="text" id="hwInputText" class="skeuo-input" placeholder="Что задали? (например: Лаба №4, вариант 4)" required />
+            <input type="date" id="hwInputDue" class="skeuo-input hw-date-input" title="Дедлайн (необязательно)" />
+            <button type="submit" class="aqua-btn small-btn">Добавить</button>
+          </form>
+          <ul class="hw-list" id="modalHwList"></ul>
+        </section>
+
+        <!-- Редактор параметров пары -->
+        <details class="editor-accordion" id="lessonEditAccordion">
+          <summary class="accordion-summary">⚙ Редактировать время, день недели, кафедру и иконку пары</summary>
+          <form class="edit-lesson-form" id="editLessonForm">
+            <div class="emoji-picker-block">
+              <span class="field-caption">Смайлик предмета (iOS)</span>
+              <div class="emoji-picker-grid" id="editEmojiPicker"></div>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                Дисциплина (с подсказками по кафедрам)
+                <input type="text" id="editSubjectName" class="skeuo-input" autocomplete="off" required />
+              </label>
+              <label>
+                Кафедра
+                <select id="editDepartment" class="skeuo-input"></select>
+              </label>
+              <label>
+                Преподаватель кафедры
+                <select id="editTeacherSelect" class="skeuo-input"></select>
+                <input type="text" id="editTeacherCustom" class="skeuo-input hidden mt-4" placeholder="ФИО преподавателя (сохранится в кафедру)" />
+              </label>
+              <label>
+                Вид пары
+                <select id="editType" class="skeuo-input">
+                  <option value="л.">л. (Лекция)</option>
+                  <option value="п.з.">п.з. (Практическое)</option>
+                  <option value="л.р.">л.р. (Лабораторная)</option>
+                </select>
+              </label>
+              <label>
+                Аудитория / кабинет
+                <input type="text" id="editRoom" class="skeuo-input" placeholder="ауд. 305" />
+              </label>
+              <label>
+                Время пары (фиксированное)
+                <select id="editTimeSlot" class="skeuo-input"></select>
+              </label>
+              <label>
+                День недели
+                <select id="editDay" class="skeuo-input">
+                  <option value="1">Понедельник</option>
+                  <option value="2">Вторник</option>
+                  <option value="3">Среда</option>
+                  <option value="4">Четверг</option>
+                  <option value="5">Пятница</option>
+                  <option value="6">Суббота</option>
+                </select>
+              </label>
+              <label>
+                Неделя / периодичность
+                <select id="editParity" class="skeuo-input">
+                  <option value="both">Каждую неделю</option>
+                  <option value="odd">Только нечетная</option>
+                  <option value="even">Только четная</option>
+                  <option value="once">Разовая (конкретная дата)</option>
+                </select>
+              </label>
+              <label id="editSpecificDateWrap" class="hidden">
+                Дата разовой пары
+                <input type="date" id="editSpecificDate" class="skeuo-input" />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="danger-btn" id="deleteLessonBtn">Удалить пару</button>
+              <button type="submit" class="aqua-btn">Сохранить изменения</button>
+            </div>
+          </form>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 2: Редактор пар (Пара / Расписание / Кафедры и преподы) -->
+  <div class="modal-backdrop hidden" id="addModalBackdrop">
+    <div class="skeuo-modal skeuo-modal-wide">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <h2>Редактор расписания</h2>
+        </div>
+        <button class="close-orb" id="closeAddModalBtn" title="Закрыть">✕</button>
+      </div>
+
+      <div class="modal-tabs-bar">
+        <button class="tab-btn active" data-tab="single">Пара</button>
+        <button class="tab-btn" data-tab="batch">Расписание (за раз)</button>
+        <button class="tab-btn" data-tab="catalog">Кафедры и преподы РТА</button>
+      </div>
+
+      <div class="modal-paper-body">
+        <!-- Вкладка 1: Одиночное добавление -->
+        <form id="singleAddForm" class="tab-pane active">
+          <p class="helper-note">Начни вводить дисциплину — появятся подсказки по кафедрам, а кафедра, смайлик и список преподавателей подтянутся автоматически.</p>
+          <div class="form-grid">
+            <label>
+              Название дисциплины *
+              <div class="input-with-emoji">
+                <span class="emoji-preview-box" id="singleEmojiPreview"></span>
+                <input type="text" id="singleSubject" class="skeuo-input" placeholder="Начни вводить название пары..." autocomplete="off" required />
+              </div>
+            </label>
+            <label>
+              Кафедра
+              <select id="singleDepartment" class="skeuo-input"></select>
+            </label>
+            <label>
+              Преподаватель (по кафедре)
+              <select id="singleTeacherSelect" class="skeuo-input"></select>
+              <input type="text" id="singleTeacherCustom" class="skeuo-input hidden mt-4" placeholder="Введи ФИО (автоматически добавится в кафедру)" />
+            </label>
+            <label>
+              Вид пары
+              <select id="singleType" class="skeuo-input">
+                <option value="л.">л. (Лекция)</option>
+                <option value="п.з.">п.з. (Практическое)</option>
+                <option value="л.р.">л.р. (Лабораторная)</option>
+              </select>
+            </label>
+            <label>
+              Время пары *
+              <select id="singleTimeSlot" class="skeuo-input"></select>
+            </label>
+            <label>
+              Кабинет
+              <input type="text" id="singleRoom" class="skeuo-input" placeholder="412-Б" />
+            </label>
+            <label>
+              Периодичность
+              <select id="singleParity" class="skeuo-input">
+                <option value="both">Каждую неделю</option>
+                <option value="odd">Нечетная неделя</option>
+                <option value="even">Четная неделя</option>
+                <option value="once">Разовая пара (на дату)</option>
+              </select>
+            </label>
+            <label id="singleDayWrap">
+              День недели
+              <select id="singleDay" class="skeuo-input">
+                <option value="1">Понедельник</option>
+                <option value="2">Вторник</option>
+                <option value="3">Среда</option>
+                <option value="4">Четверг</option>
+                <option value="5">Пятница</option>
+                <option value="6">Суббота</option>
+              </select>
+            </label>
+            <label id="singleDateWrap" class="hidden">
+              Конкретная дата
+              <input type="date" id="singleDate" class="skeuo-input" />
+            </label>
+            <label>
+              Сложность (если новый предмет)
+              <select id="singleDifficulty" class="skeuo-input">
+                <option value="1">★ Халява</option>
+                <option value="2">★★ Лайт</option>
+                <option value="3" selected>★★★ Проблемно</option>
+                <option value="4">★★★★ Запара</option>
+                <option value="5">★★★★★ Тебе пиздец</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="aqua-btn">Добавить пару</button>
+          </div>
+        </form>
+
+        <!-- Вкладка 2: Массовое добавление -->
+        <div id="batchAddPane" class="tab-pane">
+          <p class="helper-note">Выбери день и четность недели, заполни пары на день (время выбирается по номеру пары) и сохрани разом.</p>
+          <div class="batch-controls">
+            <label>
+              День недели
+              <select id="batchDay" class="skeuo-input">
+                <option value="1">Понедельник</option>
+                <option value="2">Вторник</option>
+                <option value="3">Среда</option>
+                <option value="4">Четверг</option>
+                <option value="5">Пятница</option>
+                <option value="6">Суббота</option>
+              </select>
+            </label>
+            <label>
+              Неделя
+              <select id="batchParity" class="skeuo-input">
+                <option value="both">Обе (каждую неделю)</option>
+                <option value="odd">Нечетная неделя</option>
+                <option value="even">Четная неделя</option>
+              </select>
+            </label>
+            <button type="button" class="metal-btn" id="addBatchRowBtn">＋ Добавить строку</button>
+          </div>
+
+          <div class="batch-table-wrap">
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th>Время пары</th>
+                  <th>Вид</th>
+                  <th>Дисциплина</th>
+                  <th>Кафедра</th>
+                  <th>Преподаватель</th>
+                  <th>Каб.</th>
+                  <th>Сложность</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="batchRowsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="aqua-btn" id="saveBatchBtn">Сохранить все пары</button>
+          </div>
+        </div>
+
+        <!-- Вкладка 3: Справочник кафедр и преподавателей РТА -->
+        <div id="catalogPane" class="tab-pane">
+          <p class="helper-note">
+            Скопируй список преподавателей нужной кафедры с сайта <strong>academy.customs.gov.ru</strong> и вставь сюда (по одному ФИО на строку) — они сразу появятся в выпадающих списках.
+          </p>
+
+          <div class="catalog-top-bar">
+            <label class="grow-label">
+              Выбери кафедру для редактирования
+              <select id="catDeptSelect" class="skeuo-input"></select>
+            </label>
+            <button type="button" class="danger-btn small-btn" id="catDeleteDeptBtn">Удалить кафедру</button>
+          </div>
+
+          <div class="catalog-columns">
+            <!-- Колонка преподавателей -->
+            <section class="inset-panel">
+              <div class="panel-row-between">
+                <span class="panel-label">Преподаватели кафедры</span>
+                <span class="hw-counter" id="catTeacherCount">0</span>
+              </div>
+              <textarea id="catBulkTeachers" class="skeuo-input cat-textarea" rows="4" placeholder="Вставь ФИО с сайта РТА (каждый с новой строки):&#10;Иванов Иван Иванович&#10;Петрова Анна Сергеевна"></textarea>
+              <div class="form-actions compact-actions">
+                <button type="button" class="aqua-btn small-btn" id="catAddTeachersBtn">＋ Добавить список преподавателей</button>
+              </div>
+              <ul class="cat-chip-list" id="catTeacherList"></ul>
+            </section>
+
+            <!-- Колонка дисциплин -->
+            <section class="inset-panel">
+              <div class="panel-row-between">
+                <span class="panel-label">Дисциплины кафедры</span>
+                <span class="hw-counter" id="catDiscCount">0</span>
+              </div>
+              <form class="cat-inline-form" id="catAddDiscForm">
+                <select id="catDiscEmoji" class="skeuo-input emoji-select"></select>
+                <input type="text" id="catDiscName" class="skeuo-input" placeholder="Название дисциплины" required />
+                <button type="submit" class="aqua-btn small-btn">＋</button>
+              </form>
+              <ul class="cat-chip-list" id="catDiscList"></ul>
+            </section>
+          </div>
+
+          <!-- Добавление новой кафедры -->
+          <section class="inset-panel mt-10">
+            <div class="panel-label mb-6">Добавить новую кафедру</div>
+            <form class="cat-inline-form" id="catNewDeptForm">
+              <select id="catNewDeptEmoji" class="skeuo-input emoji-select"></select>
+              <input type="text" id="catNewDeptName" class="skeuo-input" placeholder="Например: Кафедра криминалистики" required />
+              <button type="submit" class="metal-btn">Создать кафедру</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающий список автодополнения дисциплин по кафедрам -->
+  <div class="ac-dropdown hidden" id="subjectAutocomplete"></div>
+
+  <script src="rta-catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
