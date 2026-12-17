@@ -353,6 +353,8 @@
   // ====== 5. ПОИСК ПО ВСЕМУ ДНЕВНИКУ (CTRL+K / CTRL+F) ======
   function openSearchModal() {
     closeKebabMenu();
+    document.getElementById("licenseModalBackdrop")?.classList.add("hidden");
+    document.getElementById("infoModalBackdrop")?.classList.add("hidden");
     const backdrop = document.getElementById("searchModalBackdrop");
     const inp = document.getElementById("globalSearchInput");
     backdrop.classList.remove("hidden");
@@ -722,15 +724,17 @@
       ? `<div class="hw-empty">Предметов пока нет</div>`
       : hardestSubjects.map((subj) => {
           const diff = Math.max(1, Math.min(5, Number(subj.difficulty) || 1));
-          const fillCls = diff === 5 ? " is-absent" : diff === 4 ? " is-sick" : "";
+          const segmentsHtml = [1, 2, 3, 4, 5]
+            .map((step) => `<span class="stats-diff-seg${step <= diff ? " is-filled" : ""}"></span>`)
+            .join("");
           return `
             <div class="stats-bar-row">
               <div class="stats-bar-meta">
                 <span class="stats-bar-name" title="${esc(subj.name)}">${renderIosEmoji(subj.emoji || "📚", 14)} <strong>${esc(subj.name)}</strong></span>
                 <span class="stats-bar-val stats-diff-val">${"★".repeat(diff)} ${esc(DIFFICULTY_LABELS[diff] || "")}</span>
               </div>
-              <div class="stats-bar-track">
-                <div class="stats-bar-fill${fillCls}" style="width:${diff * 20}%"></div>
+              <div class="stats-diff-segments" aria-label="Сложность ${diff} из 5">
+                ${segmentsHtml}
               </div>
             </div>
           `;
@@ -1524,6 +1528,8 @@
         if (ctx && !ctx.classList.contains("hidden")) { closeLessonContextMenu(); return; }
         const kebab = document.getElementById("kebabMenu");
         if (kebab && !kebab.classList.contains("hidden")) { closeKebabMenu(); return; }
+        const licM = document.getElementById("licenseModalBackdrop");
+        if (licM && !licM.classList.contains("hidden")) { closeLicenseModal(); return; }
         const editM = document.getElementById("lessonEditModalBackdrop");
         if (editM && !editM.classList.contains("hidden")) { closeLessonEditModal(); return; }
         const acM = document.getElementById("academicCalBackdrop");
@@ -1534,6 +1540,8 @@
         if (tasksM && !tasksM.classList.contains("hidden")) { closeTasksModal(); return; }
         const statsM = document.getElementById("statsModalBackdrop");
         if (statsM && !statsM.classList.contains("hidden")) { closeStatsModal(); return; }
+        const infoM = document.getElementById("infoModalBackdrop");
+        if (infoM && !infoM.classList.contains("hidden")) { closeInfoModal(); return; }
         const lessonM = document.getElementById("lessonModalBackdrop");
         if (lessonM && !lessonM.classList.contains("hidden")) { lessonM.classList.add("hidden"); return; }
         const addM = document.getElementById("addModalBackdrop");
@@ -1612,6 +1620,12 @@
     document.getElementById("notifEveningHour")?.addEventListener("change", async (e) => {
       state.settings.notifEveningHour = Number(e.target.value) || 20;
       await saveState();
+    });
+    document.getElementById("testNotificationBtn")?.addEventListener("click", async () => {
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch (_) {}
+      }
+      fireReminderNotification("Тест напоминаний", "Баннер и уведомления работают!");
     });
 
     // Офлайн-кэширование iOS-эмодзи

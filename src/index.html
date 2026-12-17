@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="ios-old">
+<html lang="ru" data-theme="ios-old" data-color="fcs-classic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Электронный дневник</title>
+  <title>RCA Helper</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,7 +14,7 @@
         <span class="app-icon" id="appHeaderIcon"></span>
         <div class="app-titles">
           <div class="app-title-row">
-            <h1>Дневник</h1>
+            <h1>RCA Helper</h1>
             <span class="semester-chip" id="activeSemesterBadge">5 семестр • Осень 2026</span>
           </div>
           <button type="button" class="subtitle subtitle-btn" id="hwSummary" title="Нажми, чтобы открыть список всех ДЗ">Загрузка...</button>
@@ -40,6 +40,7 @@
     <!-- Поиск + статистика пропусков + меню трёх точек -->
     <div class="toolbar-right">
       <button type="button" class="metal-btn icon-search-btn" id="openSearchBtn" title="Поиск по дневнику (Ctrl+K)">🔍</button>
+      <button type="button" class="metal-btn icon-search-btn" id="openInfoBtn" title="О приложении">ℹ️</button>
 
       <div class="toolbar-att-summary" id="toolbarAttSummary" title="Считается по 2 часа за каждую пару">
         <div class="att-sum-line att-sum-absent">Прогулял - <strong id="absentHoursVal">0 часов</strong></div>
@@ -156,7 +157,6 @@
           </div>
           <div class="attendance-buttons sliding-segment" id="attendanceSlider">
             <span class="seg-slider-thumb" aria-hidden="true"></span>
-            <button type="button" class="att-btn att-present" data-status="present">✓ Был</button>
             <button type="button" class="att-btn att-absent" data-status="absent">✕ Прогулял</button>
             <button type="button" class="att-btn att-sick" data-status="sick">✚ Болел</button>
             <button type="button" class="att-btn att-clear" data-status="none" title="Сбросить отметку">Сброс</button>
@@ -663,31 +663,127 @@
           <span class="modal-emoji-badge" id="settingsHeaderEmoji"></span>
           <div>
             <h2>Настройки</h2>
-            <div class="modal-meta">Темы оформления и масштаб интерфейса</div>
+            <div class="modal-meta">Цветовое оформление, семестры и масштаб интерфейса</div>
           </div>
         </div>
         <button class="close-orb" id="closeSettingsModalBtn" title="Закрыть">✕</button>
       </div>
 
       <div class="modal-paper-body">
-        <!-- Темы -->
+        <!-- Цветовое оформление и орнаменты -->
         <section class="inset-panel">
           <div class="panel-row-between">
-            <span class="panel-label">Темы</span>
-            <span class="settings-current-pill" id="currentThemeLabel">IOS Old</span>
+            <span class="panel-label">Цветовое оформление и орнамент</span>
+            <span class="settings-current-pill" id="currentColorLabel">FCS Classic</span>
           </div>
-          <div class="theme-grid" id="themePickerGrid">
-            <button type="button" class="theme-card active" data-theme-id="ios-old">
-              <div class="theme-preview theme-preview-ios-old">
+          <div class="theme-grid color-scheme-grid" id="colorPickerGrid">
+            <button type="button" class="theme-card color-scheme-card active" data-color-id="fcs-classic">
+              <div class="theme-preview cp-fcs-classic">
                 <span class="tp-bar"></span>
-                <span class="tp-body">
-                  <span class="tp-card"></span>
-                  <span class="tp-card"></span>
-                </span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
               </div>
               <div class="theme-card-info">
-                <strong>IOS Old</strong>
-                <span>Скевоморфизм • Helvetica Neue</span>
+                <strong>FCS Classic</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="blue">
+              <div class="theme-preview cp-blue">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Admiralty Astrolabe</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="copper">
+              <div class="theme-preview cp-copper">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Verdigris Deco</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="orange">
+              <div class="theme-preview cp-orange">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Marrakech Zellige</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="black">
+              <div class="theme-preview cp-black">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Obsidian Nocturne</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="glacial-white">
+              <div class="theme-preview cp-glacial-white">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Boreal Frostglass</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="golden">
+              <div class="theme-preview cp-golden">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Byzantine Aurum</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="coral">
+              <div class="theme-preview cp-coral">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Pacifica Shibori</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="green">
+              <div class="theme-preview cp-green">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Malachite Herbarium</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="retro">
+              <div class="theme-preview cp-retro">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Arcade Memphis '84</strong>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card color-scheme-card" data-color-id="cherry">
+              <div class="theme-preview cp-cherry">
+                <span class="tp-bar"></span>
+                <span class="tp-body"><span class="tp-card"></span><span class="tp-card"></span></span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Kyoto Urushi Sakura</strong>
               </div>
             </button>
           </div>
@@ -807,6 +903,7 @@
           </div>
           <div class="offline-cache-row">
             <button type="button" class="metal-btn small-btn" id="precacheEmojisBtn">📦 Сохранить iOS-эмодзи офлайн</button>
+            <button type="button" class="metal-btn small-btn" id="testNotificationBtn">🔔 Тест напоминаний</button>
           </div>
         </section>
       </div>
@@ -927,7 +1024,6 @@
 
   <!-- Контекстное меню карточки пары (ПКМ) -->
   <div class="context-menu hidden" id="lessonContextMenu" role="menu">
-    <button type="button" class="ctx-item" data-ctx-action="present">✓ Был на паре</button>
     <button type="button" class="ctx-item" data-ctx-action="absent">✕ Прогулял</button>
     <button type="button" class="ctx-item" data-ctx-action="sick">✚ Болел</button>
     <button type="button" class="ctx-item" data-ctx-action="none">↺ Сбросить отметку</button>
@@ -950,6 +1046,97 @@
     <span class="notif-banner-icon">🔔</span>
     <div class="notif-banner-text" id="notifBannerText"></div>
     <button type="button" class="close-orb notif-close-btn" id="closeNotifBannerBtn">✕</button>
+  </div>
+
+  <!-- МОДАЛКА 8: О приложении (Инфо) -->
+  <div class="modal-backdrop hidden" id="infoModalBackdrop">
+    <div class="skeuo-modal info-modal" id="infoModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="infoHeaderEmoji"></span>
+          <div class="modal-title-text">
+            <h2>О приложении</h2>
+            <div class="modal-meta">RCA Helper • v0.3.1</div>
+          </div>
+        </div>
+        <button type="button" class="close-orb" id="closeInfoModalBtn" title="Закрыть">✕</button>
+      </div>
+      <div class="modal-paper-body">
+        <section class="inset-panel">
+          <h3>Как добавить расписание</h3>
+          <ol class="info-steps">
+            <li>Нажми на меню <strong>⋮</strong> в правом верхнем углу и выбери <strong>Расписание</strong>.</li>
+            <li>Чтобы загрузить сразу всё расписание из файла, нажми <strong>Выбрать .docx / .ics</strong> и укажи файл Word (<code>.docx</code>), затем выбери свою группу и примени.</li>
+            <li>Если расписание в PDF — перенеси его в Word (<code>.docx</code>) вручную копированием или через ИИ. Короткий промт для ИИ:
+              <div class="info-prompt">Преобразуй расписание из этого PDF в таблицу Word (.docx), сохранив дни недели, время, предмет, вид пары, преподавателя, аудиторию и чётность недель.</div>
+            </li>
+            <li>Либо добавь пары вручную построчно в этой же вкладке (<strong>Расписание (за раз)</strong>) или по одной через <strong>⋮ → Пара</strong>.</li>
+          </ol>
+        </section>
+
+        <section class="inset-panel">
+          <h3>Как добавить календарь</h3>
+          <ol class="info-steps">
+            <li><strong>Большой календарь (каникулы, сессии и зачёты):</strong> открой <strong>⋮ → Учебный график РТА</strong>, выбери форму обучения, факультет и направление — график покажет все учебные периоды, зачёты, сессии, практики и каникулы.</li>
+          </ol>
+        </section>
+
+        <section class="inset-panel">
+          <div class="info-kv-list">
+            <div class="info-kv-row">
+              <span class="info-kv-label">Разработчик</span>
+              <strong class="info-kv-value">Fletcher Clements</strong>
+            </div>
+            <div class="info-kv-row">
+              <span class="info-kv-label">Версия</span>
+              <span class="info-kv-value">0.3.1</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 9: Информация о разработчике и лицензии GPLv3 (F6 + F7) -->
+  <div class="modal-backdrop modal-backdrop-top hidden" id="licenseModalBackdrop">
+    <div class="skeuo-modal info-modal" id="licenseModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="licenseHeaderEmoji"></span>
+          <div class="modal-title-text">
+            <h2>О разработчике и лицензии</h2>
+            <div class="modal-meta">GNU GPLv3 • RCA Helper v0.3.1</div>
+          </div>
+        </div>
+        <button type="button" class="close-orb" id="closeLicenseModalBtn" title="Закрыть">✕</button>
+      </div>
+      <div class="modal-paper-body">
+        <section class="inset-panel">
+          <pre class="license-notice-box">RCA Helper — schedule and electronic diary desktop application.
+Copyright (C) 2026  Fletcher Clements</pre>
+          <p class="license-summary-text">
+            Приложение распространяется с открытым исходным кодом под лицензией <strong>GNU General Public License v3.0 (GPLv3)</strong>. Любое копирование, модификация и распространение требуют сохранения указания авторства и открытия исходного кода на тех же условиях.
+          </p>
+        </section>
+
+        <section class="inset-panel">
+          <div class="info-kv-list">
+            <div class="info-kv-row">
+              <span class="info-kv-label">Разработчик</span>
+              <strong class="info-kv-value">Fletcher Clements</strong>
+            </div>
+            <div class="info-kv-row">
+              <span class="info-kv-label">Лицензия</span>
+              <strong class="info-kv-value">GNU GPLv3</strong>
+            </div>
+            <div class="info-kv-row">
+              <span class="info-kv-label">Версия</span>
+              <span class="info-kv-value">0.3.1</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <!-- Всплывающий список автодополнения дисциплин по кафедрам -->

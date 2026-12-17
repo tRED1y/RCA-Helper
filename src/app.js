@@ -10,6 +10,20 @@ const THEMES = {
   "ios-old": "IOS Old"
 };
 
+const COLOR_SCHEMES = {
+  "fcs-classic": "FCS Classic",
+  "blue": "Admiralty Astrolabe",
+  "copper": "Verdigris Deco",
+  "orange": "Marrakech Zellige",
+  "black": "Obsidian Nocturne",
+  "glacial-white": "Boreal Frostglass",
+  "golden": "Byzantine Aurum",
+  "coral": "Pacifica Shibori",
+  "green": "Malachite Herbarium",
+  "retro": "Arcade Memphis '84",
+  "cherry": "Kyoto Urushi Sakura"
+};
+
 const VIEW_ORDER = ["day", "week", "month"];
 
 const DAYS = [
@@ -43,6 +57,7 @@ let state = {
   semesters: [],
   settings: {
     theme: "ios-old",
+    colorScheme: "fcs-classic",
     uiScale: 100,
     notifEnabled: false,
     notifMinutesBefore: 15,
@@ -216,6 +231,7 @@ async function loadState() {
       const settings = {
         ...rawSettings,
         theme: THEMES[rawSettings.theme] ? rawSettings.theme : "ios-old",
+        colorScheme: COLOR_SCHEMES[rawSettings.colorScheme] ? rawSettings.colorScheme : "fcs-classic",
         uiScale: clampUiScale(rawSettings.uiScale),
         notifEnabled: Boolean(rawSettings.notifEnabled),
         notifMinutesBefore: Number(rawSettings.notifMinutesBefore) || 15,
@@ -269,6 +285,7 @@ async function loadState() {
 
   state.settings = {
     theme: "ios-old",
+    colorScheme: "fcs-classic",
     uiScale: 100,
     notifEnabled: false,
     notifMinutesBefore: 15,
@@ -311,10 +328,12 @@ function clampUiScale(val) {
 
 function applySettings() {
   const theme = THEMES[state.settings?.theme] ? state.settings.theme : "ios-old";
+  const colorScheme = COLOR_SCHEMES[state.settings?.colorScheme] ? state.settings.colorScheme : "fcs-classic";
   const uiScale = clampUiScale(state.settings?.uiScale);
   state.settings = {
     ...state.settings,
     theme,
+    colorScheme,
     uiScale,
     notifEnabled: Boolean(state.settings?.notifEnabled),
     notifMinutesBefore: Number(state.settings?.notifMinutesBefore) || 15,
@@ -322,6 +341,7 @@ function applySettings() {
   };
 
   document.documentElement.dataset.theme = theme;
+  document.documentElement.dataset.color = colorScheme;
   const factor = uiScale / 100;
   document.documentElement.style.setProperty("--ui-scale", String(factor));
   document.documentElement.style.zoom = String(factor);
@@ -330,8 +350,15 @@ function applySettings() {
   const themeLabel = document.getElementById("currentThemeLabel");
   if (themeLabel) themeLabel.textContent = THEMES[theme];
 
-  document.querySelectorAll(".theme-card").forEach((btn) => {
+  document.querySelectorAll(".theme-card[data-theme-id]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.themeId === theme);
+  });
+
+  const colorLabel = document.getElementById("currentColorLabel");
+  if (colorLabel) colorLabel.textContent = COLOR_SCHEMES[colorScheme];
+
+  document.querySelectorAll(".color-scheme-card").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.colorId === colorScheme);
   });
 
   const scaleLabel = document.getElementById("uiScaleValueLabel");
@@ -950,13 +977,20 @@ function enableSlidingSegmentDrag(container, { getTone = () => "", onHoverChange
 
   function pickButtonAt(localX) {
     if (!buttons.length) return null;
+    let best = buttons[0];
+    let bestDist = Infinity;
     for (const btn of buttons) {
       if (localX >= btn.offsetLeft && localX <= btn.offsetLeft + btn.offsetWidth) {
         return btn;
       }
+      const center = btn.offsetLeft + btn.offsetWidth / 2;
+      const dist = Math.abs(localX - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = btn;
+      }
     }
-    if (localX < buttons[0].offsetLeft) return buttons[0];
-    return buttons[buttons.length - 1];
+    return best;
   }
 
   container.addEventListener("pointerdown", (e) => {
@@ -1490,14 +1524,12 @@ function createLessonCardElement(lesson, dateISO, { showInlineHw = false } = {})
 
   let attBadge = "";
   if (!isCancelled) {
-    if (att === "present") {
-      attBadge = `<button type="button" class="att-dot present" title="Был (клик — сменить статус)">✓</button>`;
-    } else if (att === "absent") {
+    if (att === "absent") {
       attBadge = `<button type="button" class="att-dot absent" title="Прогулял (клик — сменить статус)">✕</button>`;
     } else if (att === "sick") {
       attBadge = `<button type="button" class="att-dot sick" title="Болел (клик — сменить статус)">✚</button>`;
     } else {
-      attBadge = `<button type="button" class="att-dot unmarked" title="Отметить посещаемость в 1 клик">○</button>`;
+      attBadge = `<button type="button" class="att-dot unmarked" title="Отметить пропуск в 1 клик">○</button>`;
     }
   }
 
@@ -1573,14 +1605,15 @@ function createLessonCardElement(lesson, dateISO, { showInlineHw = false } = {})
     ${isLiveNow ? `<div class="lesson-live-progress" title="Прогресс текущей пары: ${livePct}%"><div class="lesson-live-progress-fill" style="width:${livePct}%"></div></div>` : ""}
   `;
 
-  // 1-клик переключение посещаемости прямо на карточке: — → ✓ → ✕ → ✚ → —
+  // 1-клик переключение посещаемости прямо на карточке: — → ✕ → ✚ → —
   const attDotBtn = el.querySelector(".att-dot");
   if (attDotBtn) {
     attDotBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const key = `${lesson.id}_${dateISO}`;
-      const cur = state.attendance[key] || "none";
-      const order = ["none", "present", "absent", "sick"];
+      const raw = state.attendance[key];
+      const cur = raw === "absent" || raw === "sick" ? raw : "none";
+      const order = ["none", "absent", "sick"];
       const next = order[(order.indexOf(cur) + 1) % order.length];
       if (next === "none") delete state.attendance[key];
       else state.attendance[key] = next;
@@ -1756,6 +1789,8 @@ function isAnyModalOpen() {
     !document.getElementById("tasksModalBackdrop").classList.contains("hidden") ||
     !document.getElementById("searchModalBackdrop").classList.contains("hidden") ||
     !document.getElementById("statsModalBackdrop").classList.contains("hidden") ||
+    Boolean(document.getElementById("infoModalBackdrop") && !document.getElementById("infoModalBackdrop").classList.contains("hidden")) ||
+    Boolean(document.getElementById("licenseModalBackdrop") && !document.getElementById("licenseModalBackdrop").classList.contains("hidden")) ||
     Boolean(document.getElementById("academicCalBackdrop") && !document.getElementById("academicCalBackdrop").classList.contains("hidden"))
   );
 }
@@ -2351,7 +2386,8 @@ function renderLessonModalContent({ animateSliders = true } = {}) {
 
   // Посещаемость (слайдер-сегмент)
   document.getElementById("modalAttendanceDate").textContent = activeDateStr.split("-").reverse().join(".");
-  const currentStatus = state.attendance[`${lesson.id}_${activeDateStr}`] || "none";
+  const rawStatus = state.attendance[`${lesson.id}_${activeDateStr}`] || "none";
+  const currentStatus = rawStatus === "absent" || rawStatus === "sick" ? rawStatus : "none";
   const attSlider = document.getElementById("attendanceSlider");
   let activeAttBtn = null;
   document.querySelectorAll(".att-btn").forEach((btn) => {
@@ -2366,13 +2402,12 @@ function renderLessonModalContent({ animateSliders = true } = {}) {
 
   const subjectLessonIds = new Set(state.lessons.filter((l) => l.subjectId === subj.id).map((l) => l.id));
   const activeMonthPrefix = (activeDateStr || "").slice(0, 7);
-  let cPresent = 0, cAbsent = 0, cSick = 0;
+  let cAbsent = 0, cSick = 0;
   for (const [key, val] of Object.entries(state.attendance || {})) {
     const lId = getAttendanceLessonIdFromKey(key);
     const dateISO = getAttendanceDateFromKey(key);
     if (getLessonOverride(lId, dateISO)?.cancelled) continue;
     if (subjectLessonIds.has(lId) && (!activeMonthPrefix || dateISO.startsWith(activeMonthPrefix))) {
-      if (val === "present") cPresent++;
       if (val === "absent") cAbsent++;
       if (val === "sick") cSick++;
     }
@@ -2381,7 +2416,7 @@ function renderLessonModalContent({ animateSliders = true } = {}) {
     ? new Date(activeDateStr + "T12:00:00").toLocaleDateString("ru-RU", { month: "long" })
     : "месяц";
   document.getElementById("modalAttendanceStats").textContent =
-    `За ${activeMonthLabel}: был ${cPresent} • прогул ${cAbsent} • болел ${cSick}`;
+    `За ${activeMonthLabel}: прогул ${cAbsent} • болел ${cSick}`;
 
   // Лимит пропусков по предмету
   const limitSel = document.getElementById("modalAbsenceLimitSelect");
@@ -2430,13 +2465,13 @@ function renderLessonModalContent({ animateSliders = true } = {}) {
     for (const lnk of links) {
       const li = document.createElement("li");
       li.className = "link-chip";
-      const rawUrl = String(lnk.url || "").trim();
-      let safeHref = rawUrl;
-      if (/^(https?|file|mailto):/i.test(rawUrl)) {
+      const rawUrl = String(lnk.url || "").trim().replace(/[\u0000-\u001F\u007F]/g, "");
+      let safeHref = "#";
+      if (/^(https?|mailto|file):/i.test(rawUrl)) {
         safeHref = rawUrl;
       } else if (/^[a-zA-Z]:[\\/]/.test(rawUrl)) {
         safeHref = "file:///" + rawUrl.replace(/\\/g, "/");
-      } else {
+      } else if (rawUrl && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(rawUrl)) {
         safeHref = `https://${rawUrl}`;
       }
       li.innerHTML = `
@@ -2798,6 +2833,24 @@ function closeSettingsModal() {
   document.getElementById("settingsModalBackdrop").classList.add("hidden");
 }
 
+function openInfoModal() {
+  closeKebabMenu();
+  document.getElementById("infoModalBackdrop")?.classList.remove("hidden");
+}
+
+function closeInfoModal() {
+  document.getElementById("infoModalBackdrop")?.classList.add("hidden");
+}
+
+function openLicenseModal() {
+  closeKebabMenu();
+  document.getElementById("licenseModalBackdrop")?.classList.remove("hidden");
+}
+
+function closeLicenseModal() {
+  document.getElementById("licenseModalBackdrop")?.classList.add("hidden");
+}
+
 // ====== СОБЫТИЯ ======
 function bindEvents() {
   // Статичные iOS-иконки в шапке и меню
@@ -2806,6 +2859,10 @@ function bindEvents() {
   document.getElementById("menuIconBatch").innerHTML = renderIosEmoji("📅", 16);
   document.getElementById("menuIconSettings").innerHTML = renderIosEmoji("⚙️", 16);
   document.getElementById("settingsHeaderEmoji").innerHTML = renderIosEmoji("⚙️", 20);
+  const infoEmojiEl = document.getElementById("infoHeaderEmoji");
+  if (infoEmojiEl) infoEmojiEl.innerHTML = renderIosEmoji("ℹ️", 20);
+  const licenseEmojiEl = document.getElementById("licenseHeaderEmoji");
+  if (licenseEmojiEl) licenseEmojiEl.innerHTML = renderIosEmoji("⚖️", 20);
 
   // Навигация по дням / неделям / месяцам
   document.getElementById("prevWeekBtn").addEventListener("click", () => {
@@ -2902,12 +2959,22 @@ function bindEvents() {
     acDdEl.addEventListener("mousedown", (e) => e.preventDefault());
   }
 
-  // Настройки: выбор темы
-  document.querySelectorAll(".theme-card").forEach((btn) => {
+  // Настройки: выбор темы и цветовой схемы
+  document.querySelectorAll(".theme-card[data-theme-id]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const themeId = btn.dataset.themeId;
       if (!THEMES[themeId]) return;
       state.settings.theme = themeId;
+      applySettings();
+      await saveState();
+    });
+  });
+
+  document.querySelectorAll(".color-scheme-card").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const colorId = btn.dataset.colorId;
+      if (!COLOR_SCHEMES[colorId]) return;
+      state.settings.colorScheme = colorId;
       applySettings();
       await saveState();
     });
@@ -3054,7 +3121,16 @@ function bindEvents() {
     if (!(e.target instanceof Element) || !e.target.closest("#kebabWrap")) closeKebabMenu();
   });
 
+  const pressedHotkeys = new Set();
   document.addEventListener("keydown", (e) => {
+    if (e.key === "F6" || e.key === "F7") {
+      e.preventDefault();
+      pressedHotkeys.add(e.key);
+      if (pressedHotkeys.has("F6") && pressedHotkeys.has("F7")) {
+        openLicenseModal();
+      }
+      return;
+    }
     if (e.key === "Escape") {
       closeAutocomplete();
     } else if (e.key === "F11") {
@@ -3065,6 +3141,12 @@ function bindEvents() {
         document.documentElement.requestFullscreen().catch(() => {});
       }
     }
+  });
+  window.addEventListener("keyup", (e) => {
+    pressedHotkeys.delete(e.key);
+  });
+  window.addEventListener("blur", () => {
+    pressedHotkeys.clear();
   });
   window.addEventListener("resize", () => {
     closeAutocomplete();
@@ -3107,6 +3189,19 @@ function bindEvents() {
   document.getElementById("settingsModalBackdrop").addEventListener("click", (e) => {
     if (e.target.id === "settingsModalBackdrop") {
       closeSettingsModal();
+    }
+  });
+  document.getElementById("openInfoBtn")?.addEventListener("click", openInfoModal);
+  document.getElementById("closeInfoModalBtn")?.addEventListener("click", closeInfoModal);
+  document.getElementById("infoModalBackdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "infoModalBackdrop") {
+      closeInfoModal();
+    }
+  });
+  document.getElementById("closeLicenseModalBtn")?.addEventListener("click", closeLicenseModal);
+  document.getElementById("licenseModalBackdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "licenseModalBackdrop") {
+      closeLicenseModal();
     }
   });
 

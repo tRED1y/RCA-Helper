@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="ios-old">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Электронный дневник</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Верхняя металлическая панель -->
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <div class="app-badge">
+        <span class="app-icon" id="appHeaderIcon"></span>
+        <div class="app-titles">
+          <div class="app-title-row">
+            <h1>Дневник</h1>
+            <span class="semester-chip" id="activeSemesterBadge">5 семестр • Осень 2026</span>
+          </div>
+          <button type="button" class="subtitle subtitle-btn" id="hwSummary" title="Нажми, чтобы открыть список всех ДЗ">Загрузка...</button>
+        </div>
+      </div>
+      <div class="live-timer-pill hidden" id="liveLessonTimer" title="Текущая / следующая пара"></div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="segmented-control">
+        <button class="seg-btn" id="prevWeekBtn" title="Назад (←)">◀</button>
+        <button class="seg-btn seg-center" id="todayBtn" title="Вернуться на сегодня">
+          <span id="weekRangeLabel">Неделя</span>
+          <span class="parity-pill" id="weekParityBadge">Нечетная</span>
+        </button>
+        <button class="seg-btn" id="nextWeekBtn" title="Вперёд (→)">▶</button>
+      </div>
+      <button class="metal-btn" id="flipParityBtn" title="Поменять четность текущей недели">
+        ⇄ Четность
+      </button>
+    </div>
+
+    <!-- Поиск + статистика пропусков + меню трёх точек -->
+    <div class="toolbar-right">
+      <button type="button" class="metal-btn icon-search-btn" id="openSearchBtn" title="Поиск по дневнику (Ctrl+K)">🔍</button>
+
+      <div class="toolbar-att-summary" id="toolbarAttSummary" title="Считается по 2 часа за каждую пару">
+        <div class="att-sum-line att-sum-absent">Прогулял - <strong id="absentHoursVal">0 часов</strong></div>
+        <div class="att-sum-line att-sum-sick">Болел - <strong id="sickHoursVal">0 часов</strong></div>
+      </div>
+
+      <div class="kebab-wrap" id="kebabWrap">
+        <button class="kebab-btn" id="kebabBtn" title="Меню" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="kebab-menu hidden" id="kebabMenu">
+          <button type="button" class="kebab-item" id="menuSingleAddBtn">
+            <span class="kebab-emoji" id="menuIconSingle"></span>
+            <span>Пара</span>
+          </button>
+          <button type="button" class="kebab-item" id="menuBatchAddBtn">
+            <span class="kebab-emoji" id="menuIconBatch"></span>
+            <span>Расписание</span>
+          </button>
+          <div class="kebab-divider"></div>
+          <button type="button" class="kebab-item" id="menuTasksBtn">
+            <span class="kebab-emoji" id="menuIconTasks"></span>
+            <span>Все ДЗ (Задачник)</span>
+          </button>
+          <button type="button" class="kebab-item" id="menuStatsBtn">
+            <span class="kebab-emoji" id="menuIconStats"></span>
+            <span>Статистика</span>
+          </button>
+          <button type="button" class="kebab-item" id="menuAcademicCalBtn">
+            <span class="kebab-emoji" id="menuIconAcCal"></span>
+            <span>Учебный график РТА</span>
+          </button>
+          <button type="button" class="kebab-item" id="menuSearchBtn">
+            <span class="kebab-emoji" id="menuIconSearch"></span>
+            <span>Поиск (Ctrl+K)</span>
+          </button>
+          <div class="kebab-divider"></div>
+          <button type="button" class="kebab-item" id="menuSettingsBtn">
+            <span class="kebab-emoji" id="menuIconSettings"></span>
+            <span>Настройки</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная сетка расписания -->
+  <main class="workspace" id="workspace">
+    <div class="workspace-top-bar" id="workspaceTopBar">
+      <div class="workspace-top-left">
+        <div class="view-mode-pills sliding-segment" id="viewModeSwitch" title="Режим отображения (также Ctrl + колесо мыши)">
+          <span class="seg-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="view-pill" data-view="day">День</button>
+          <button type="button" class="view-pill active" data-view="week">Неделя</button>
+          <button type="button" class="view-pill" data-view="month">Месяц</button>
+        </div>
+        <div class="weekday-slider sliding-segment hidden" id="weekdaySlider" title="Быстрый выбор дня недели">
+          <span class="seg-slider-thumb" aria-hidden="true"></span>
+          <button type="button" class="weekday-seg-btn" data-dow="1">Пн</button>
+          <button type="button" class="weekday-seg-btn" data-dow="2">Вт</button>
+          <button type="button" class="weekday-seg-btn" data-dow="3">Ср</button>
+          <button type="button" class="weekday-seg-btn" data-dow="4">Чт</button>
+          <button type="button" class="weekday-seg-btn" data-dow="5">Пт</button>
+          <button type="button" class="weekday-seg-btn" data-dow="6">Сб</button>
+          <button type="button" class="weekday-seg-btn" data-dow="7">Вс</button>
+        </div>
+      </div>
+      <div class="hw-progress-pill" id="hwProgressPill">
+        <span class="hw-progress-label" id="hwProgressLabel">ДЗ: 0 из 0</span>
+        <span class="hw-progress-track">
+          <span class="hw-progress-fill" id="hwProgressFill" style="width: 0%"></span>
+        </span>
+      </div>
+    </div>
+    <button type="button" class="ac-period-banner hidden" id="acPeriodBanner" title="Нажми, чтобы открыть сводный учебный график РТА"></button>
+    <div class="schedule-grid" id="scheduleGrid"></div>
+  </main>
+
+  <div class="view-toast hidden" id="viewToast"></div>
+  <div class="flyby-ticker hidden" id="flybyTicker" aria-live="polite"></div>
+
+  <!-- МОДАЛКА 1: Карточка предмета -->
+  <div class="modal-backdrop hidden" id="lessonModalBackdrop">
+    <div class="skeuo-modal" id="lessonModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-plain" id="modalSubjectEmoji"></span>
+          <span class="type-pill" id="modalTypeBadge">л.</span>
+          <div class="modal-title-text">
+            <h2 id="modalSubjectTitle">Предмет</h2>
+          </div>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="header-orb edit-orb" id="openLessonEditModalBtn" title="Редактировать пару">⚙</button>
+          <button type="button" class="close-orb" id="closeLessonModalBtn" title="Закрыть">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-paper-body">
+        <!-- Сложность -->
+        <section class="inset-panel difficulty-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Уровень сложности дисциплины</span>
+            <span class="difficulty-verdict" id="modalDifficultyLabel">★★★ Сложная</span>
+          </div>
+          <div class="star-picker sliding-segment" id="modalStarPicker">
+            <span class="seg-slider-thumb" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <!-- Посещаемость и лимит пропусков -->
+        <section class="inset-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Посещаемость на <strong id="modalAttendanceDate"></strong></span>
+            <span class="attendance-stats" id="modalAttendanceStats"></span>
+          </div>
+          <div class="attendance-buttons sliding-segment" id="attendanceSlider">
+            <span class="seg-slider-thumb" aria-hidden="true"></span>
+            <button type="button" class="att-btn att-present" data-status="present">✓ Был</button>
+            <button type="button" class="att-btn att-absent" data-status="absent">✕ Прогулял</button>
+            <button type="button" class="att-btn att-sick" data-status="sick">✚ Болел</button>
+            <button type="button" class="att-btn att-clear" data-status="none" title="Сбросить отметку">Сброс</button>
+          </div>
+          <div class="modal-att-extra">
+            <label class="limit-inline-label">
+              <span>Лимит пропусков:</span>
+              <select id="modalAbsenceLimitSelect" class="skeuo-input limit-select">
+                <option value="0">Без лимита</option>
+                <option value="1">1 пара</option>
+                <option value="2">2 пары</option>
+                <option value="3">3 пары</option>
+                <option value="4">4 пары</option>
+                <option value="5">5 пар</option>
+                <option value="6">6 пар</option>
+                <option value="8">8 пар</option>
+                <option value="10">10 пар</option>
+              </select>
+            </label>
+            <span class="limit-alert-pill hidden" id="modalLimitAlert"></span>
+          </div>
+          <div class="date-override-bar">
+            <button type="button" class="metal-btn small-btn" id="modalToggleCancelDateBtn">🚫 Отменить на эту дату</button>
+            <div class="override-room-wrap">
+              <input type="text" id="modalOverrideRoomInput" class="skeuo-input" placeholder="Замена ауд. на эту дату..." />
+              <button type="button" class="metal-btn small-btn" id="modalSaveOverrideRoomBtn" title="Сохранить замену аудитории только на эту дату">Ок</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Домашние задания (раздельно для л. / п.з. / л.р.) -->
+        <section class="inset-panel hw-panel">
+          <div class="panel-row-between">
+            <span class="panel-label" id="modalHwPanelTitle">Домашние задания</span>
+            <span class="hw-counter" id="modalHwCounter"></span>
+          </div>
+          <form class="hw-add-form" id="hwAddForm">
+            <input type="text" id="hwInputText" class="skeuo-input" placeholder="Что задали? (например: Лаба №4, вариант 4)" required />
+            <input type="date" id="hwInputDue" class="skeuo-input hw-date-input" title="Дедлайн (необязательно)" />
+            <button type="button" class="hw-repeat-toggle metal-btn" id="hwRepeatToggleBtn" title="Повторять ДЗ на каждую такую пару" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </button>
+            <button type="submit" class="aqua-btn small-btn">Добавить</button>
+          </form>
+          <ul class="hw-list" id="modalHwList"></ul>
+        </section>
+
+        <!-- Заметки и ссылки по дисциплине -->
+        <details class="editor-accordion notes-accordion" id="modalNotesAccordion">
+          <summary class="accordion-summary">
+            <span>📎 Заметки и ссылки по предмету</span>
+            <span class="notes-summary-count" id="modalNotesCount"></span>
+          </summary>
+          <div class="notes-accordion-body">
+            <textarea id="modalSubjectNotes" class="skeuo-input cat-textarea" rows="3" placeholder="Заметки по предмету (требования преподавателя, экзамен, конспекты...)"></textarea>
+            <form class="link-add-form" id="modalLinkForm">
+              <input type="text" id="modalLinkTitle" class="skeuo-input" placeholder="Название (Moodle, метод...)" required />
+              <input type="text" id="modalLinkUrl" class="skeuo-input" placeholder="Ссылка https://... или путь" required />
+              <button type="submit" class="aqua-btn small-btn">＋</button>
+            </form>
+            <ul class="links-list" id="modalLinksList"></ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 1Б: Отдельное окно редактирования информации пары -->
+  <div class="modal-backdrop modal-backdrop-top hidden" id="lessonEditModalBackdrop">
+    <div class="skeuo-modal" id="lessonEditModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="editModalHeaderEmoji"></span>
+          <div>
+            <h2>Редактирование пары</h2>
+            <div class="modal-meta" id="editModalSubtitle">Время, день недели, кафедра, преподаватель и иконка</div>
+          </div>
+        </div>
+        <button type="button" class="close-orb" id="closeLessonEditModalBtn" title="Закрыть">✕</button>
+      </div>
+
+      <div class="modal-paper-body">
+        <form class="edit-lesson-form edit-lesson-form-standalone" id="editLessonForm">
+          <!-- Компактный выбор смайлика (раскрывается по клику) -->
+          <details class="edit-emoji-collapse" id="editEmojiCollapse">
+            <summary class="edit-emoji-summary">
+              <span class="edit-emoji-summary-left">
+                <span class="edit-emoji-thumb" id="editEmojiCurrentThumb"></span>
+                <span>Смайлик предмета</span>
+              </span>
+              <span class="edit-emoji-toggle-hint">Изменить ▾</span>
+            </summary>
+            <div class="emoji-picker-grid mt-8" id="editEmojiPicker"></div>
+          </details>
+
+          <!-- Блок 1: Основная информация -->
+          <div class="edit-section">
+            <div class="edit-section-title">Основное</div>
+            <div class="form-grid">
+              <label class="span-2">
+                Дисциплина
+                <input type="text" id="editSubjectName" class="skeuo-input" autocomplete="off" required />
+              </label>
+              <label>
+                Вид пары
+                <select id="editType" class="skeuo-input">
+                  <option value="л.">л. (Лекция)</option>
+                  <option value="п.з.">п.з. (Практическое)</option>
+                  <option value="л.р.">л.р. (Лабораторная)</option>
+                </select>
+              </label>
+              <label>
+                Аудитория / кабинет
+                <input type="text" id="editRoom" class="skeuo-input" placeholder="ауд. 305" />
+              </label>
+              <label class="span-2">
+                Преподаватель
+                <select id="editTeacherSelect" class="skeuo-input"></select>
+                <input type="text" id="editTeacherCustom" class="skeuo-input hidden mt-4" placeholder="ФИО преподавателя (сохранится в кафедру)" />
+              </label>
+            </div>
+            <div class="lesson-needs-row">
+              <label class="batch-check-label">
+                <input type="checkbox" id="editNeedLec" />
+                <span>Нужны лекции</span>
+              </label>
+              <label class="batch-check-label">
+                <input type="checkbox" id="editNeedPrac" />
+                <span>Нужны п.з.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Блок 2: Расписание и время -->
+          <div class="edit-section">
+            <div class="edit-section-title">Время и периодичность</div>
+            <div class="form-grid">
+              <label>
+                Время пары
+                <select id="editTimeSlot" class="skeuo-input"></select>
+              </label>
+              <label>
+                День недели
+                <select id="editDay" class="skeuo-input">
+                  <option value="1">Понедельник</option>
+                  <option value="2">Вторник</option>
+                  <option value="3">Среда</option>
+                  <option value="4">Четверг</option>
+                  <option value="5">Пятница</option>
+                  <option value="6">Суббота</option>
+                </select>
+              </label>
+              <label>
+                Периодичность
+                <select id="editParity" class="skeuo-input">
+                  <option value="both">Каждую неделю</option>
+                  <option value="odd">Только нечетная</option>
+                  <option value="even">Только четная</option>
+                  <option value="once">Разовая (конкретная дата)</option>
+                  <option value="dates">По списку дат</option>
+                </select>
+              </label>
+              <label id="editSpecificDateWrap" class="hidden">
+                Дата разовой пары
+                <input type="date" id="editSpecificDate" class="skeuo-input" />
+              </label>
+              <label id="editOnlyDatesWrap" class="hidden span-2">
+                Даты проведения (например: 19.09, 17.10, 28.11)
+                <input type="text" id="editOnlyDates" class="skeuo-input" placeholder="19.09, 17.10, 28.11 или 2026-09-19" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Блок 3: Дополнительные параметры (свернуто по умолчанию) -->
+          <details class="editor-accordion edit-adv-accordion" id="editAdvancedAccordion">
+            <summary class="accordion-summary">Дополнительно: кафедра, период (с / по) и исключения</summary>
+            <div class="edit-adv-body">
+              <div class="form-grid">
+                <label class="span-2">
+                  Кафедра
+                  <select id="editDepartment" class="skeuo-input"></select>
+                </label>
+                <label id="editDateFromWrap">
+                  Идёт с даты
+                  <input type="date" id="editDateFrom" class="skeuo-input" />
+                </label>
+                <label id="editDateToWrap">
+                  Идёт по дату
+                  <input type="date" id="editDateTo" class="skeuo-input" />
+                </label>
+                <label id="editExcludedDatesWrap" class="span-2">
+                  Исключения — «кроме» (например: 08.10, 15.10)
+                  <input type="text" id="editExcludedDates" class="skeuo-input" placeholder="08.10, 15.10" />
+                </label>
+              </div>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button type="button" class="danger-btn" id="deleteLessonBtn">Удалить пару</button>
+            <button type="submit" class="aqua-btn">Сохранить изменения</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 2: Редактор пар (Пара / Расписание / Кафедры и преподы) -->
+  <div class="modal-backdrop hidden" id="addModalBackdrop">
+    <div class="skeuo-modal skeuo-modal-wide">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <h2>Редактор расписания</h2>
+        </div>
+        <button class="close-orb" id="closeAddModalBtn" title="Закрыть">✕</button>
+      </div>
+
+      <div class="modal-tabs-bar">
+        <button class="tab-btn active" data-tab="single">Пара</button>
+        <button class="tab-btn" data-tab="batch">Расписание (за раз)</button>
+        <button class="tab-btn" data-tab="catalog">Кафедры и преподы РТА</button>
+      </div>
+
+      <div class="modal-paper-body">
+        <!-- Вкладка 1: Одиночное добавление -->
+        <form id="singleAddForm" class="tab-pane active">
+          <p class="helper-note">Начни вводить дисциплину — появятся подсказки по кафедрам, а кафедра, смайлик и список преподавателей подтянутся автоматически.</p>
+          <div class="form-grid">
+            <label>
+              Название дисциплины *
+              <div class="input-with-emoji">
+                <span class="emoji-preview-box" id="singleEmojiPreview"></span>
+                <input type="text" id="singleSubject" class="skeuo-input" placeholder="Начни вводить название пары..." autocomplete="off" required />
+              </div>
+            </label>
+            <label>
+              Кафедра
+              <select id="singleDepartment" class="skeuo-input"></select>
+            </label>
+            <label>
+              Преподаватель (по кафедре)
+              <select id="singleTeacherSelect" class="skeuo-input"></select>
+              <input type="text" id="singleTeacherCustom" class="skeuo-input hidden mt-4" placeholder="Введи ФИО (автоматически добавится в кафедру)" />
+            </label>
+            <label>
+              Вид пары
+              <select id="singleType" class="skeuo-input">
+                <option value="л.">л. (Лекция)</option>
+                <option value="п.з.">п.з. (Практическое)</option>
+                <option value="л.р.">л.р. (Лабораторная)</option>
+              </select>
+            </label>
+            <label>
+              Время пары *
+              <select id="singleTimeSlot" class="skeuo-input"></select>
+            </label>
+            <label>
+              Кабинет
+              <input type="text" id="singleRoom" class="skeuo-input" placeholder="412-Б" />
+            </label>
+            <label>
+              Периодичность
+              <select id="singleParity" class="skeuo-input">
+                <option value="both">Каждую неделю</option>
+                <option value="odd">Нечетная неделя</option>
+                <option value="even">Четная неделя</option>
+                <option value="once">Разовая пара (на дату)</option>
+                <option value="dates">По списку дат</option>
+              </select>
+            </label>
+            <label id="singleDayWrap">
+              День недели
+              <select id="singleDay" class="skeuo-input">
+                <option value="1">Понедельник</option>
+                <option value="2">Вторник</option>
+                <option value="3">Среда</option>
+                <option value="4">Четверг</option>
+                <option value="5">Пятница</option>
+                <option value="6">Суббота</option>
+              </select>
+            </label>
+            <label id="singleDateWrap" class="hidden">
+              Конкретная дата
+              <input type="date" id="singleDate" class="skeuo-input" />
+            </label>
+            <label id="singleOnlyDatesWrap" class="hidden span-2">
+              Даты проведения (через запятую, например: 19.09, 17.10, 28.11)
+              <input type="text" id="singleOnlyDates" class="skeuo-input" placeholder="19.09, 17.10, 28.11" />
+            </label>
+            <label id="singleDateFromWrap">
+              Идёт с даты (необязательно)
+              <input type="date" id="singleDateFrom" class="skeuo-input" />
+            </label>
+            <label id="singleDateToWrap">
+              Идёт по дату (необязательно)
+              <input type="date" id="singleDateTo" class="skeuo-input" />
+            </label>
+            <label id="singleExcludedDatesWrap" class="span-2">
+              Исключения — «кроме» (через запятую, например: 14.10, 21.10)
+              <input type="text" id="singleExcludedDates" class="skeuo-input" placeholder="14.10, 21.10" />
+            </label>
+            <label>
+              Сложность (если новый предмет)
+              <select id="singleDifficulty" class="skeuo-input">
+                <option value="1">★ Легкая</option>
+                <option value="2">★★ Обычная</option>
+                <option value="3" selected>★★★ Сложная</option>
+                <option value="4">★★★★ Очень сложная</option>
+                <option value="5">★★★★★ Нереальная</option>
+              </select>
+            </label>
+            <div class="lesson-needs-row span-2">
+              <label class="batch-check-label">
+                <input type="checkbox" id="singleNeedLec" />
+                <span>Нужны лекции</span>
+              </label>
+              <label class="batch-check-label">
+                <input type="checkbox" id="singleNeedPrac" />
+                <span>Нужны п.з.</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="aqua-btn">Добавить пару</button>
+          </div>
+        </form>
+
+        <!-- Вкладка 2: Массовое добавление -->
+        <div id="batchAddPane" class="tab-pane">
+          <!-- Крайние дни семестра -->
+          <div class="semester-bounds-bar">
+            <div class="semester-bounds-title">
+              <strong>📅 Крайние дни семестра</strong>
+              <span>Профиль: <strong id="batchAcProfileHint">Таможенное дело (III курс, Очная)</strong></span>
+            </div>
+            <div class="semester-bounds-inputs">
+              <label class="semester-date-label">
+                <span>Начало:</span>
+                <input type="date" id="batchSemesterStart" class="skeuo-input hw-date-input" />
+              </label>
+              <label class="semester-date-label">
+                <span>Конец:</span>
+                <input type="date" id="batchSemesterEnd" class="skeuo-input hw-date-input" />
+              </label>
+              <button type="button" class="metal-btn small-btn" id="batchAutoBoundsBtn" title="Подставить даты конца семестра по выбранному факультету и курсу из сводного графика РТА">⚡ По графику</button>
+              <button type="button" class="metal-btn small-btn" id="batchOpenAcCalBtn" title="Выбрать факультет, направление и посмотреть график">🗓️ График</button>
+            </div>
+          </div>
+
+          <!-- Импорт расписания из Word (.docx) и календаря (.ics / .ical.zip) -->
+          <div class="docx-import-box" id="docxImportBox">
+            <div class="docx-import-top">
+              <div class="docx-import-title-wrap">
+                <strong>📄 Импорт расписания из Word (.docx) или календаря (.ics / .zip)</strong>
+                <span class="docx-import-sub">Загрузи таблицу Word или экспорт Google Календаря (.ics / .ical.zip) — пары, аудитории, чётность и даты разберутся автоматически</span>
+              </div>
+              <div class="docx-import-btn-wrap">
+                <input type="file" id="docxFileInput" accept=".docx,.ics,.zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/calendar,application/zip" class="hidden" />
+                <button type="button" class="aqua-btn small-btn" id="docxPickFileBtn">Выбрать .docx / .ics / .zip</button>
+              </div>
+            </div>
+            <div class="docx-import-status hidden" id="docxImportStatus"></div>
+
+            <div class="docx-import-panel hidden" id="docxImportPanel">
+              <div class="docx-import-bar">
+                <label class="docx-group-label">
+                  <span>Группа:</span>
+                  <select id="docxGroupSelect" class="skeuo-input"></select>
+                </label>
+                <span class="docx-import-meta" id="docxImportMeta"></span>
+                <label class="inline-check-sm hidden" id="docxStartDateWrap">
+                  <input type="checkbox" id="docxApplyStartDate" checked />
+                  <span id="docxStartDateLabel">Обновить старт семестра</span>
+                </label>
+                <label class="inline-check-sm">
+                  <input type="checkbox" id="docxReplaceExisting" />
+                  <span>Заменить текущее расписание</span>
+                </label>
+              </div>
+              <div class="docx-preview-wrap" id="docxPreviewWrap"></div>
+              <div class="docx-import-actions">
+                <button type="button" class="metal-btn small-btn" id="docxClearImportBtn">Скрыть предпросмотр</button>
+                <button type="button" class="aqua-btn small-btn" id="docxCommitImportBtn">Импортировать выбранные пары</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="helper-note">Или добавь вручную: выбери день и четность недели, заполни пары на день (время выбирается по номеру пары) и сохрани разом.</p>
+          <div class="batch-controls">
+            <label>
+              День недели
+              <select id="batchDay" class="skeuo-input">
+                <option value="1">Понедельник</option>
+                <option value="2">Вторник</option>
+                <option value="3">Среда</option>
+                <option value="4">Четверг</option>
+                <option value="5">Пятница</option>
+                <option value="6">Суббота</option>
+              </select>
+            </label>
+            <label>
+              Неделя
+              <select id="batchParity" class="skeuo-input">
+                <option value="both">Обе (каждую неделю)</option>
+                <option value="odd">Нечетная неделя</option>
+                <option value="even">Четная неделя</option>
+              </select>
+            </label>
+            <button type="button" class="metal-btn" id="addBatchRowBtn">＋ Добавить строку</button>
+          </div>
+
+          <div class="batch-table-wrap">
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th>Время пары</th>
+                  <th>Вид</th>
+                  <th>Дисциплина</th>
+                  <th>Кафедра</th>
+                  <th>Преподаватель</th>
+                  <th>Каб.</th>
+                  <th>Сложность</th>
+                  <th>Лек. / П.з.</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="batchRowsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="aqua-btn" id="saveBatchBtn">Сохранить все пары</button>
+          </div>
+        </div>
+
+        <!-- Вкладка 3: Справочник кафедр и преподавателей РТА -->
+        <div id="catalogPane" class="tab-pane">
+          <p class="helper-note">
+            Скопируй список преподавателей нужной кафедры с сайта <strong>academy.customs.gov.ru</strong> и вставь сюда (по одному ФИО на строку) — они сразу появятся в выпадающих списках.
+          </p>
+
+          <div class="catalog-top-bar">
+            <label class="grow-label">
+              Выбери кафедру для редактирования
+              <select id="catDeptSelect" class="skeuo-input"></select>
+            </label>
+            <button type="button" class="danger-btn small-btn" id="catDeleteDeptBtn">Удалить кафедру</button>
+          </div>
+
+          <div class="catalog-columns">
+            <!-- Колонка преподавателей -->
+            <section class="inset-panel">
+              <div class="panel-row-between">
+                <span class="panel-label">Преподаватели кафедры</span>
+                <span class="hw-counter" id="catTeacherCount">0</span>
+              </div>
+              <textarea id="catBulkTeachers" class="skeuo-input cat-textarea" rows="4" placeholder="Вставь ФИО с сайта РТА (каждый с новой строки):&#10;Иванов Иван Иванович&#10;Петрова Анна Сергеевна"></textarea>
+              <div class="form-actions compact-actions">
+                <button type="button" class="aqua-btn small-btn" id="catAddTeachersBtn">＋ Добавить список преподавателей</button>
+              </div>
+              <ul class="cat-chip-list" id="catTeacherList"></ul>
+            </section>
+
+            <!-- Колонка дисциплин -->
+            <section class="inset-panel">
+              <div class="panel-row-between">
+                <span class="panel-label">Дисциплины кафедры</span>
+                <span class="hw-counter" id="catDiscCount">0</span>
+              </div>
+              <form class="cat-inline-form" id="catAddDiscForm">
+                <select id="catDiscEmoji" class="skeuo-input emoji-select"></select>
+                <input type="text" id="catDiscName" class="skeuo-input" placeholder="Название дисциплины" required />
+                <button type="submit" class="aqua-btn small-btn">＋</button>
+              </form>
+              <ul class="cat-chip-list" id="catDiscList"></ul>
+            </section>
+          </div>
+
+          <!-- Добавление новой кафедры -->
+          <section class="inset-panel mt-10">
+            <div class="panel-label mb-6">Добавить новую кафедру</div>
+            <form class="cat-inline-form" id="catNewDeptForm">
+              <select id="catNewDeptEmoji" class="skeuo-input emoji-select"></select>
+              <input type="text" id="catNewDeptName" class="skeuo-input" placeholder="Например: Кафедра криминалистики" required />
+              <button type="submit" class="metal-btn">Создать кафедру</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 3: Настройки -->
+  <div class="modal-backdrop hidden" id="settingsModalBackdrop">
+    <div class="skeuo-modal settings-modal" id="settingsModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="settingsHeaderEmoji"></span>
+          <div>
+            <h2>Настройки</h2>
+            <div class="modal-meta">Темы оформления и масштаб интерфейса</div>
+          </div>
+        </div>
+        <button class="close-orb" id="closeSettingsModalBtn" title="Закрыть">✕</button>
+      </div>
+
+      <div class="modal-paper-body">
+        <!-- Темы -->
+        <section class="inset-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Темы</span>
+            <span class="settings-current-pill" id="currentThemeLabel">IOS Old</span>
+          </div>
+          <div class="theme-grid" id="themePickerGrid">
+            <button type="button" class="theme-card active" data-theme-id="ios-old">
+              <div class="theme-preview theme-preview-ios-old">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-card"></span>
+                  <span class="tp-card"></span>
+                </span>
+              </div>
+              <div class="theme-card-info">
+                <strong>IOS Old</strong>
+                <span>Скевоморфизм • Helvetica Neue</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-id="modern-test">
+              <div class="theme-preview theme-preview-modern-test">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-card"></span>
+                  <span class="tp-card"></span>
+                </span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Modern Test</strong>
+                <span>Светлая зелёная • Gearz</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-id="modern-dark">
+              <div class="theme-preview theme-preview-modern-dark">
+                <span class="tp-bar"></span>
+                <span class="tp-body">
+                  <span class="tp-card"></span>
+                  <span class="tp-card"></span>
+                </span>
+              </div>
+              <div class="theme-card-info">
+                <strong>Modern Dark</strong>
+                <span>Тёмная зелёная • Gearz</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Семестры и архив -->
+        <section class="inset-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Семестры и архив</span>
+            <label class="inline-check-sm">
+              <input type="checkbox" id="showArchivedSemesters" />
+              <span>Показать архив</span>
+            </label>
+          </div>
+          <div class="semester-row">
+            <select id="semesterSelect" class="skeuo-input"></select>
+            <button type="button" class="metal-btn small-btn" id="archiveSemesterBtn" title="Отправить семестр в архив или вернуть">В архив</button>
+            <button type="button" class="danger-btn small-btn" id="clearSemesterScheduleBtn" title="Очистить расписание за выбранный семестр">🗑 Очистить</button>
+          </div>
+          <div class="semester-start-row">
+            <label class="limit-inline-label">
+              <span>Курс:</span>
+              <select id="semesterCourseSelect" class="skeuo-input limit-select">
+                <option value="1">1 курс</option>
+                <option value="2">2 курс</option>
+                <option value="3" selected>3 курс</option>
+                <option value="4">4 курс</option>
+                <option value="5">5 курс</option>
+              </select>
+            </label>
+            <label class="limit-inline-label">
+              <span>Полугодие:</span>
+              <select id="semesterTermSelect" class="skeuo-input limit-select">
+                <option value="autumn">Осень</option>
+                <option value="spring">Весна</option>
+              </select>
+            </label>
+            <label class="semester-date-label">
+              <span>Старт (1-я неч.):</span>
+              <input type="date" id="semesterStartDateInput" class="skeuo-input hw-date-input" />
+            </label>
+            <label class="semester-date-label">
+              <span>Конец семестра:</span>
+              <input type="date" id="semesterEndDateInput" class="skeuo-input hw-date-input" />
+            </label>
+          </div>
+          <form class="cat-inline-form mt-10" id="newSemesterForm">
+            <input type="text" id="newSemesterName" class="skeuo-input" placeholder="Новый семестр (например: Весна 2027)" required />
+            <button type="submit" class="aqua-btn small-btn">＋ Создать</button>
+          </form>
+          <div class="settings-ac-profile-row">
+            <span class="settings-ac-profile-text" id="settingsAcProfileLabel">Факультет таможенного дела • Таможенное дело, III курс</span>
+            <button type="button" class="metal-btn small-btn" id="settingsOpenAcCalBtn">🗓️ Факультет и учебный график</button>
+          </div>
+        </section>
+
+        <!-- Уведомления -->
+        <section class="inset-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Уведомления</span>
+            <label class="inline-check-sm">
+              <input type="checkbox" id="notifEnabledToggle" />
+              <span>Включить напоминания</span>
+            </label>
+          </div>
+          <div class="notif-settings-row">
+            <label class="limit-inline-label">
+              <span>За сколько минут до пары:</span>
+              <select id="notifMinutesBefore" class="skeuo-input limit-select">
+                <option value="5">5 мин</option>
+                <option value="10">10 мин</option>
+                <option value="15" selected>15 мин</option>
+                <option value="30">30 мин</option>
+              </select>
+            </label>
+            <label class="limit-inline-label">
+              <span>Вечерняя сводка ДЗ:</span>
+              <select id="notifEveningHour" class="skeuo-input limit-select">
+                <option value="18">18:00</option>
+                <option value="19">19:00</option>
+                <option value="20" selected>20:00</option>
+                <option value="21">21:00</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- Размер интерфейса -->
+        <section class="inset-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Размер интерфейса</span>
+            <span class="settings-current-pill" id="uiScaleValueLabel">100%</span>
+          </div>
+          <div class="scale-control-row">
+            <span class="scale-bound">80%</span>
+            <input type="range" id="uiScaleRange" class="scale-slider" min="80" max="140" step="5" value="100" />
+            <span class="scale-bound">140%</span>
+          </div>
+          <div class="scale-presets" id="scalePresets">
+            <button type="button" class="metal-btn small-btn scale-preset-btn" data-scale="85">85%</button>
+            <button type="button" class="metal-btn small-btn scale-preset-btn" data-scale="100">100%</button>
+            <button type="button" class="metal-btn small-btn scale-preset-btn" data-scale="115">115%</button>
+            <button type="button" class="metal-btn small-btn scale-preset-btn" data-scale="125">125%</button>
+            <button type="button" class="metal-btn small-btn scale-preset-btn" data-scale="140">140%</button>
+          </div>
+          <p class="settings-hint">
+            Совет: в полноэкранном режиме (или по клавише <strong>F11</strong>) сетка автоматически растягивается на весь экран. На главном экране зажми <strong>Ctrl + колесо мыши</strong>, чтобы переключаться между днём, неделей и месяцем.
+          </p>
+        </section>
+
+        <!-- Офлайн-кэш эмодзи (в конце настроек) -->
+        <section class="inset-panel">
+          <div class="panel-row-between">
+            <span class="panel-label">Офлайн-кэш эмодзи</span>
+            <span class="offline-cache-status" id="emojiCacheStatus">Кэшируются автоматически</span>
+          </div>
+          <div class="offline-cache-row">
+            <button type="button" class="metal-btn small-btn" id="precacheEmojisBtn">📦 Сохранить iOS-эмодзи офлайн</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 4: Общий задачник (Все ДЗ) -->
+  <div class="modal-backdrop hidden" id="tasksModalBackdrop">
+    <div class="skeuo-modal skeuo-modal-wide" id="tasksModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="tasksHeaderEmoji"></span>
+          <div class="modal-title-text">
+            <h2>Все домашние задания</h2>
+            <div class="modal-meta" id="tasksModalSummary">Сводка по семестру</div>
+          </div>
+        </div>
+        <button type="button" class="close-orb" id="closeTasksModalBtn" title="Закрыть">✕</button>
+      </div>
+      <div class="modal-paper-body">
+        <div class="tasks-toolbar">
+          <select id="tasksFilterType" class="skeuo-input tasks-filter-sel">
+            <option value="all">Все виды пар</option>
+            <option value="л.">Только лекции (л.)</option>
+            <option value="п.з.">Только практики (п.з.)</option>
+            <option value="л.р.">Только лабы (л.р.)</option>
+          </select>
+          <select id="tasksFilterSubject" class="skeuo-input tasks-filter-sel">
+            <option value="all">Все предметы</option>
+          </select>
+          <label class="inline-check-sm">
+            <input type="checkbox" id="tasksShowDoneToggle" />
+            <span>Показать выполненные</span>
+          </label>
+        </div>
+        <div class="tasks-groups" id="tasksGroupsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 5: Поиск по дневнику (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="searchModalBackdrop">
+    <div class="skeuo-modal search-modal" id="searchModal">
+      <div class="search-modal-head">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearchInput" class="global-search-input" placeholder="Поиск: предмет, преподаватель, аудитория, ДЗ, заметки..." autocomplete="off" />
+        <button type="button" class="close-orb" id="closeSearchModalBtn" title="Закрыть">✕</button>
+      </div>
+      <div class="modal-paper-body search-results-body" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 6: Аналитика и статистика семестра -->
+  <div class="modal-backdrop hidden" id="statsModalBackdrop">
+    <div class="skeuo-modal skeuo-modal-wide" id="statsModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="statsHeaderEmoji"></span>
+          <div class="modal-title-text">
+            <h2>Статистика семестра</h2>
+            <div class="modal-meta" id="statsModalSubtitle">Посещаемость, пропуски и нагрузка</div>
+          </div>
+        </div>
+        <button type="button" class="close-orb" id="closeStatsModalBtn" title="Закрыть">✕</button>
+      </div>
+      <div class="modal-paper-body" id="statsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 7: Сводный календарный учебный график РТА -->
+  <div class="modal-backdrop hidden" id="academicCalBackdrop">
+    <div class="skeuo-modal skeuo-modal-wide academic-cal-modal" id="academicCalModal">
+      <div class="modal-leather-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji-badge" id="academicCalHeaderEmoji"></span>
+          <div class="modal-title-text">
+            <h2>Учебный график РТА</h2>
+            <div class="modal-meta" id="academicCalSubtitle">Сводный календарный учебный график академии</div>
+          </div>
+        </div>
+        <button type="button" class="close-orb" id="closeAcademicCalBtn" title="Закрыть">✕</button>
+      </div>
+      <div class="modal-paper-body">
+        <section class="inset-panel ac-controls-panel">
+          <div class="ac-controls-grid">
+            <label>
+              Форма обучения
+              <select id="acFormSelect" class="skeuo-input"></select>
+            </label>
+            <label>
+              Факультет / подразделение
+              <select id="acFacultySelect" class="skeuo-input"></select>
+            </label>
+            <label class="span-2">
+              Уровень и направление подготовки
+              <select id="acProgramSelect" class="skeuo-input"></select>
+            </label>
+            <label>
+              Курс
+              <select id="acCourseSelect" class="skeuo-input"></select>
+            </label>
+            <label>
+              Учебный год
+              <select id="acYearSelect" class="skeuo-input"></select>
+            </label>
+          </div>
+          <div class="ac-controls-foot">
+            <label class="inline-check-sm">
+              <input type="checkbox" id="acShowAllPrograms" />
+              <span>Показать весь сводный график выбранной формы обучения</span>
+            </label>
+          </div>
+        </section>
+
+        <div id="academicCalBody" class="ac-body-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Контекстное меню карточки пары (ПКМ) -->
+  <div class="context-menu hidden" id="lessonContextMenu" role="menu">
+    <button type="button" class="ctx-item" data-ctx-action="present">✓ Был на паре</button>
+    <button type="button" class="ctx-item" data-ctx-action="absent">✕ Прогулял</button>
+    <button type="button" class="ctx-item" data-ctx-action="sick">✚ Болел</button>
+    <button type="button" class="ctx-item" data-ctx-action="none">↺ Сбросить отметку</button>
+    <div class="kebab-divider"></div>
+    <button type="button" class="ctx-item" data-ctx-action="toggle-cancel" id="ctxCancelBtn">🚫 Отменить на эту дату</button>
+    <button type="button" class="ctx-item" data-ctx-action="edit">⚙ Редактировать пару</button>
+    <button type="button" class="ctx-item" data-ctx-action="duplicate">📋 Дублировать пару</button>
+    <div class="kebab-divider"></div>
+    <button type="button" class="ctx-item ctx-danger" data-ctx-action="delete">🗑 Удалить пару</button>
+  </div>
+
+  <!-- Тост отмены действия (Ctrl+Z) -->
+  <div class="undo-toast hidden" id="undoToast">
+    <span id="undoToastText">Действие выполнено</span>
+    <button type="button" class="undo-toast-btn" id="undoToastBtn">Вернуть</button>
+  </div>
+
+  <!-- Баннер напоминаний -->
+  <div class="notif-banner hidden" id="notifBanner">
+    <span class="notif-banner-icon">🔔</span>
+    <div class="notif-banner-text" id="notifBannerText"></div>
+    <button type="button" class="close-orb notif-close-btn" id="closeNotifBannerBtn">✕</button>
+  </div>
+
+  <!-- Всплывающий список автодополнения дисциплин по кафедрам -->
+  <div class="ac-dropdown hidden" id="subjectAutocomplete"></div>
+
+  <script src="rta-catalog.js"></script>
+  <script src="app.js"></script>
+  <script src="academic-calendar.js"></script>
+  <script src="docx-import.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>

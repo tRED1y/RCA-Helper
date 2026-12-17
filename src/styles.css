@@ -27,7 +27,8 @@ input, select, textarea {
 }
 
 html {
-  height: 100%;
+  min-height: 100%;
+  background-color: #5b665d;
 }
 
 body {
@@ -3097,6 +3098,11 @@ body {
   margin-top: 2px;
 }
 
+.offline-cache-row > button {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
 .offline-cache-status {
   font-size: 12px;
   color: var(--ink-muted);
@@ -3371,7 +3377,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
   font-size: 12.5px;
 }
 
@@ -3460,7 +3466,7 @@ body {
   position: fixed;
   bottom: 22px;
   right: 22px;
-  z-index: 95;
+  z-index: 145;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -3495,7 +3501,7 @@ body {
   position: fixed;
   top: 72px;
   right: 18px;
-  z-index: 96;
+  z-index: 150;
   max-width: 360px;
   display: flex;
   align-items: center;
@@ -3890,11 +3896,18 @@ html[data-theme="ios-old"] .stats-bar-fill.is-absent {
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  padding-right: 4px;
+}
+
+.stats-bar-name strong {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .stats-bar-val {
@@ -4702,14 +4715,20 @@ html[data-theme="ios-old"] .ac-legend-swatch {
    папочные вкладки и объёмная эмаль для «Учебного графика РТА»
    ===================================================================== */
 
-/* 1. Классическая льняная ткань iOS 6 (контрастный фон для бумажных карточек) */
+/* 1. Классическая льняная ткань iOS 6 (чуть затемнённая для лёгкой читаемости карточек) */
+html[data-theme="ios-old"] {
+  background-color: #566258;
+}
+
 html[data-theme="ios-old"] body {
-  background-color: #6b786d;
+  background-color: #566258;
   background-image:
-    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(16, 26, 18, 0.34) 100%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.085) 0px, rgba(255, 255, 255, 0.085) 1px, transparent 1px, transparent 3px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.095) 0px, rgba(0, 0, 0, 0.095) 1px, transparent 1px, transparent 3px),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 6px);
+    linear-gradient(180deg, rgba(8, 14, 10, 0.16) 0%, rgba(6, 12, 8, 0.3) 100%),
+    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(12, 20, 14, 0.42) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.065) 0px, rgba(255, 255, 255, 0.065) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.105) 0px, rgba(0, 0, 0, 0.105) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 6px);
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
 }
 
 /* Текст подсказок прямо на льняном фоне */
@@ -6102,4 +6121,2412 @@ html[data-theme="ios-old"] .emoji-pick-btn:hover {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.92),
     0 0 7px rgba(72, 190, 255, 0.65);
+}
+
+/* ====== МОДАЛКА «О ПРИЛОЖЕНИИ» ====== */
+.info-modal {
+  max-width: 500px;
+}
+
+.info-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(120, 130, 145, 0.25);
+  font-size: 13px;
+}
+
+.info-kv-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-kv-label {
+  opacity: 0.72;
+}
+
+.info-kv-value {
+  text-align: right;
+}
+
+.info-modal kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 5px;
+  border: 1px solid rgba(110, 120, 135, 0.4);
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.info-steps {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.info-steps code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  background: rgba(120, 130, 145, 0.15);
+}
+
+.info-prompt {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: rgba(120, 130, 145, 0.14);
+  border: 1px solid rgba(120, 130, 145, 0.28);
+  user-select: text;
+}
+
+
+/* =====================================================================
+   ЦВЕТОВЫЕ СХЕМЫ И ОРНАМЕНТЫ (FCS CLASSIC + 10 УНИКАЛЬНЫХ МИРОВ)
+   Каждый цвет имеет 3 неповторяющихся SVG-орнамента:
+   1) --orn-bg   — фон рабочего стола и подложка модалок
+   2) --orn-bar  — верхняя панель, кожаные шапки дней и модалок
+   3) --orn-card — листы дней и карточки самих пар
+   ===================================================================== */
+
+/* Сетка карточек выбора цвета в Настройках */
+.color-scheme-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 3px 4px 4px 2px;
+}
+
+/* 0. Превью FCS Classic (оригинал по умолчанию) */
+.cp-fcs-classic .tp-bar {
+  background: linear-gradient(180deg, #f6f8f6 0%, #d6ddd6 49%, #bcc5bc 50%, #a9b3a9 100%);
+  border-bottom: 1px solid #4d594d;
+}
+.cp-fcs-classic .tp-body {
+  background-color: #6b786d;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.1) 0, rgba(0,0,0,0.1) 1px, transparent 1px, transparent 3px);
+}
+.cp-fcs-classic .tp-card {
+  background: #fdf9ed;
+  border: 1px solid #2e3d2f;
+  border-top: 7px solid #2b5f2f;
+  box-shadow: 0 1px 0 #e6e0ce, 0 2px 4px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------------------------------------------------------------------
+   1. BLUE (#173359) — Admiralty Astrolabe (Морская астролябия)
+   Фон: гильоше розы ветров и небесные меридианы
+   Верхняя панель: корабельный канат и шкала секстанта
+   Панели пар: портулановые румбы и компасные узлы
+   --------------------------------------------------------------------- */
+html[data-color="blue"],
+.cp-blue {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239ec8ff' stroke-width='0.85' stroke-opacity='0.22'%3E%3Ccircle cx='32' cy='32' r='25'/%3E%3Ccircle cx='32' cy='32' r='15' stroke-dasharray='2 2'/%3E%3Cpath d='M32 3 L35.5 28.5 L61 32 L35.5 35.5 L32 61 L28.5 35.5 L3 32 L28.5 28.5 Z'/%3E%3Cpath d='M13 13 L29.5 29.5 M51 13 L34.5 29.5 M51 51 L34.5 34.5 M13 51 L29.5 34.5' stroke='%23ffd88a' stroke-opacity='0.18'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='64' cy='0' r='8'/%3E%3Ccircle cx='0' cy='64' r='8'/%3E%3Ccircle cx='64' cy='64' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 64px 64px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23b8d8ff' stroke-opacity='0.22' stroke-width='0.9'%3E%3Cpath d='M0 12 Q6 5 12 12 T24 12 T36 12 T48 12'/%3E%3Cpath d='M0 12 Q6 19 12 12 T24 12 T36 12 T48 12' stroke='%23ffd98e' stroke-opacity='0.16'/%3E%3Cpath d='M6 2v4 M12 2v2.5 M18 2v4 M24 2v5 M30 2v4 M36 2v2.5 M42 2v4 M6 22v-4 M18 22v-4 M24 22v-5 M30 22v-4 M42 22v-4'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 48px 24px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23173359' stroke-opacity='0.095' stroke-width='0.8'%3E%3Cpath d='M0 28 H56 M28 0 V56 M0 0 L56 56 M56 0 L0 56' stroke-dasharray='2 3'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%23173359' fill-opacity='0.09'/%3E%3Cpath d='M28 19 L30 26 L37 28 L30 30 L28 37 L26 30 L19 28 L26 26 Z'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 56px 56px;
+
+  --c-bg-base: #122846;
+  --c-bg-vignette-hi: rgba(94, 156, 235, 0.24);
+  --c-bg-vignette-lo: rgba(5, 13, 26, 0.56);
+  --c-on-bg-text: #e8f1fd;
+
+  --c-bar-grad: linear-gradient(180deg, #274f85 0%, #1b3b66 48%, #173359 51%, #102542 100%);
+  --c-bar-border: #09172b;
+  --c-bar-text: #f2f7ff;
+  --c-bar-text-shadow: 0 -1px 1px rgba(4, 12, 26, 0.78);
+  --c-bar-sub: #bed6f7;
+
+  --c-lcd-grad: linear-gradient(180deg, #cde0f7 0%, #e1edfc 48%, #eff6ff 100%);
+  --c-lcd-border: #0d223d;
+  --c-lcd-text: #0f2747;
+  --c-lcd-live-grad: linear-gradient(180deg, #b9dafc 0%, #d8ecff 48%, #ecf6ff 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #1d3c66 0%, #274c7d 46%, #315b91 100%);
+  --c-groove-border: #0b1c33;
+  --c-groove-text: #dceafa;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --c-modal-groove-grad: linear-gradient(180deg, #b8cce6 0%, #ceddf0 48%, #dfe9f7 100%);
+  --c-modal-groove-border: #6a86ab;
+  --c-modal-groove-text: #132c4d;
+
+  --c-header-grad: linear-gradient(180deg, #264e83 0%, #173359 54%, #0f2340 100%);
+  --c-header-today-grad: linear-gradient(180deg, #3263a3 0%, #1e4375 54%, #132c4f 100%);
+  --c-header-border: #081529;
+  --c-header-text: #f3f8ff;
+  --c-header-sub: #bfd7f7;
+  --c-stitch: rgba(196, 223, 255, 0.42);
+  --c-today-ring: rgba(108, 178, 255, 0.92);
+  --c-today-glow: rgba(74, 152, 248, 0.34);
+
+  --c-paper-bg: #edf3fb;
+  --c-paper-line: #cdddf0;
+  --c-paper-margin: rgba(38, 96, 178, 0.28);
+  --c-card-outer-border: #173359;
+  --c-page-1: #e4edf9;
+  --c-page-2: #5d799e;
+  --c-page-3: #dae6f5;
+  --c-page-4: #3f5b80;
+
+  --c-lesson-grad: linear-gradient(180deg, #fbfdff 0%, #f1f6fd 54%, #e2ecfa 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(120, 182, 255, 0.38) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #eaf3fe 58%, #d6e7fc 100%);
+  --c-lesson-border: #94afd4;
+  --c-ink: #0f223d;
+  --c-ink-muted: #435d80;
+
+  --c-chip-grad: linear-gradient(180deg, #d3e3f8 0%, #eaf2fc 100%);
+  --c-chip-border: #8ba9cf;
+  --c-chip-text: #132c4f;
+
+  --c-modal-body: #d5e2f2;
+  --c-panel-grad: linear-gradient(180deg, #fafcff 0%, #ebf2fb 100%);
+  --c-panel-border: #8ba5c9;
+  --c-input-bg: linear-gradient(180deg, #e5eef9 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #6c89b0;
+
+  --c-accent-main: #1f4b85;
+  --c-accent-bright: #3b82f6;
+  --c-accent-grad: linear-gradient(180deg, #4b86cf 0%, #2a5d9e 49%, #173359 50%, #21497d 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(145, 204, 255, 0.85) 0%, transparent 74%), linear-gradient(180deg, #629be0 0%, #356cb3 49%, #1d4070 50%, #2a5996 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #3568a8 0%, #1e4578 49%, #122a4a 50%, #193a66 100%);
+  --c-accent-border: #0e2442;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #3c6e9c 0%, #1e466e 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #f2f7fd 0%, #e2ecf9 49%, #cdddf2 50%, #bccfe9 100%);
+  --c-sec-btn-border: #59769c;
+  --c-sec-btn-text: #0e223d;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(145, 204, 255, 0.9) 0%, transparent 75%), linear-gradient(180deg, #eef6ff 0%, #d4e8fd 49%, #b3d4fb 50%, #96c2f7 100%);
+  --c-sec-hover-border: #1e5699;
+  --c-sec-hover-text: #07172b;
+  --c-sec-active-grad: linear-gradient(180deg, #d8e9fc 0%, #b3d2f7 49%, #8cb7ed 50%, #6c9ee0 100%);
+  --c-btn-glow: rgba(59, 138, 245, 0.65);
+  --c-progress-grad: linear-gradient(180deg, #9ec8ff 0%, #4b8ce8 45%, #173359 50%, #2b68bd 100%);
+}
+
+/* ---------------------------------------------------------------------
+   2. COPPER (#5B9B8A) — Verdigris Deco (Античная патина)
+   Фон: веера Ар-Деко и медные искры
+   Верхняя панель: ступенчатый зиккурат Крайслер-билдинг
+   Панели пар: клёпаная ромбовидная филигрань патины
+   --------------------------------------------------------------------- */
+html[data-color="copper"],
+.cp-copper {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d8fff3' stroke-opacity='0.22' stroke-width='0.9'%3E%3Cpath d='M0 28 A28 28 0 0 1 56 28 M10 28 A18 18 0 0 1 46 28 M19 28 A9 9 0 0 1 37 28'/%3E%3Cpath d='M28 28 L28 0 M28 28 L10 8 M28 28 L46 8' stroke='%23e8a674' stroke-opacity='0.2'/%3E%3Cpath d='M-28 56 A28 28 0 0 1 28 56 M28 56 A28 28 0 0 1 84 56 M-18 56 A18 18 0 0 1 18 56 M38 56 A18 18 0 0 1 74 56'/%3E%3Cpath d='M0 56 L0 28 M56 56 L56 28' stroke='%23e8a674' stroke-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 56px 56px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' viewBox='0 0 40 26'%3E%3Cg fill='none' stroke='%23eafff8' stroke-opacity='0.24' stroke-width='0.95'%3E%3Cpath d='M0 24 L8 16 L8 10 L14 10 L20 3 L26 10 L32 10 L32 16 L40 24'/%3E%3Cpath d='M6 26 L14 18 L20 11 L26 18 L34 26' stroke='%23f0b384' stroke-opacity='0.24'/%3E%3Cpath d='M20 3 V26' stroke-opacity='0.15'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 40px 26px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23336e5f' stroke-opacity='0.1' stroke-width='0.8'%3E%3Cpath d='M24 2 L46 24 L24 46 L2 24 Z M24 9 L39 24 L24 39 L9 24 Z'/%3E%3Ccircle cx='24' cy='2' r='1.4' fill='%23b86e3b' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='46' cy='24' r='1.4' fill='%23b86e3b' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='24' cy='46' r='1.4' fill='%23b86e3b' fill-opacity='0.22' stroke='none'/%3E%3Ccircle cx='2' cy='24' r='1.4' fill='%23b86e3b' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 48px 48px;
+
+  --c-bg-base: #36695b;
+  --c-bg-vignette-hi: rgba(145, 224, 202, 0.25);
+  --c-bg-vignette-lo: rgba(14, 36, 30, 0.48);
+  --c-on-bg-text: #ebfff9;
+
+  --c-bar-grad: linear-gradient(180deg, #74b5a3 0%, #5B9B8A 48%, #488575 51%, #396e60 100%);
+  --c-bar-border: #20453b;
+  --c-bar-text: #f5fffc;
+  --c-bar-text-shadow: 0 -1px 1px rgba(14, 42, 34, 0.72);
+  --c-bar-sub: #d7f5ec;
+
+  --c-lcd-grad: linear-gradient(180deg, #cceae2 0%, #e1f5ef 48%, #f0fbf8 100%);
+  --c-lcd-border: #254f44;
+  --c-lcd-text: #13382e;
+  --c-lcd-live-grad: linear-gradient(180deg, #b5e8da 0%, #d5f6ed 48%, #ebfcf7 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #2b574b 0%, #386e60 46%, #468272 100%);
+  --c-groove-border: #193830;
+  --c-groove-text: #e6faf4;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+  --c-modal-groove-grad: linear-gradient(180deg, #b5d6cd 0%, #cce4dd 48%, #deefe9 100%);
+  --c-modal-groove-border: #669487;
+  --c-modal-groove-text: #163b31;
+
+  --c-header-grad: linear-gradient(180deg, #69ab9a 0%, #5B9B8A 48%, #3c7364 100%);
+  --c-header-today-grad: linear-gradient(180deg, #7ac2af 0%, #5da18f 50%, #417d6d 100%);
+  --c-header-border: #1c3d34;
+  --c-header-text: #f5fffc;
+  --c-header-sub: #d6f5ec;
+  --c-stitch: rgba(247, 206, 162, 0.52);
+  --c-today-ring: rgba(232, 168, 108, 0.94);
+  --c-today-glow: rgba(91, 155, 138, 0.36);
+
+  --c-paper-bg: #ecf6f3;
+  --c-paper-line: #cbe3dc;
+  --c-paper-margin: rgba(186, 110, 58, 0.3);
+  --c-card-outer-border: #2b594d;
+  --c-page-1: #e1f0ec;
+  --c-page-2: #5d8a7e;
+  --c-page-3: #d6eae4;
+  --c-page-4: #416b60;
+
+  --c-lesson-grad: linear-gradient(180deg, #fbfffe 0%, #eff8f5 54%, #dfefe9 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(118, 208, 184, 0.4) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #e7f6f1 58%, #d2ebe3 100%);
+  --c-lesson-border: #88b8ab;
+  --c-ink: #133029;
+  --c-ink-muted: #466e63;
+
+  --c-chip-grad: linear-gradient(180deg, #cfe8e1 0%, #e7f5f1 100%);
+  --c-chip-border: #82b3a5;
+  --c-chip-text: #153b31;
+
+  --c-modal-body: #d2e7e1;
+  --c-panel-grad: linear-gradient(180deg, #fafffd 0%, #eaf5f1 100%);
+  --c-panel-border: #85b0a4;
+  --c-input-bg: linear-gradient(180deg, #e2f1ed 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #659487;
+
+  --c-accent-main: #478575;
+  --c-accent-bright: #5B9B8A;
+  --c-accent-grad: linear-gradient(180deg, #7ec2b0 0%, #5B9B8A 49%, #3f7a6b 50%, #4d8c7c 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(176, 247, 228, 0.85) 0%, transparent 74%), linear-gradient(180deg, #92d1c0 0%, #68ab99 49%, #478777 50%, #589c8b 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #5d9e8d 0%, #448070 49%, #2f6154 50%, #3b7365 100%);
+  --c-accent-border: #244f44;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #b87b52 0%, #8a5330 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #f2fbf8 0%, #e1f1ec 49%, #cbe3dc 50%, #bad6ce 100%);
+  --c-sec-btn-border: #568276;
+  --c-sec-btn-text: #123028;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(164, 240, 219, 0.9) 0%, transparent 75%), linear-gradient(180deg, #effcf8 0%, #d2efe7 49%, #b2e0d4 50%, #97cfc1 100%);
+  --c-sec-hover-border: #2f6e5e;
+  --c-sec-hover-text: #09211b;
+  --c-sec-active-grad: linear-gradient(180deg, #d3eee7 0%, #b1dfd2 49%, #8ec7b7 50%, #71b09f 100%);
+  --c-btn-glow: rgba(91, 178, 155, 0.68);
+  --c-progress-grad: linear-gradient(180deg, #b5f2e1 0%, #6dc2ac 45%, #3d7d6d 50%, #5B9B8A 100%);
+}
+
+/* ---------------------------------------------------------------------
+   3. ORANGE (#fd7c2e) — Marrakech Zellige (Солнечный зеллидж)
+   Фон: 8-лучевая марокканская звезда Хатам
+   Верхняя панель: мавританская стрельчатая аркада
+   Панели пар: берберские солярные розетки
+   --------------------------------------------------------------------- */
+html[data-color="orange"],
+.cp-orange {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23ffe6c7' stroke-opacity='0.24' stroke-width='0.9'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='7' stroke='%23ffd28a' stroke-opacity='0.25'/%3E%3Cpath d='M0 30 H9 M51 30 H60 M30 0 V9 M30 51 V60 M0 0 L11 11 M60 0 L49 11 M0 60 L11 49 M60 60 L49 49'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 60px 60px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26' viewBox='0 0 36 26'%3E%3Cg fill='none' stroke='%23fff1de' stroke-opacity='0.26' stroke-width='0.95'%3E%3Cpath d='M0 25 V14 Q0 5 9 2 Q18 5 18 14 V25 M18 25 V14 Q18 5 27 2 Q36 5 36 14 V25'/%3E%3Cpath d='M9 2 V25 M27 2 V25' stroke-opacity='0.14' stroke-dasharray='2 2'/%3E%3Ccircle cx='9' cy='9' r='1.6'/%3E%3Ccircle cx='27' cy='9' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 36px 26px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%23c9520c' stroke-opacity='0.095' stroke-width='0.8'%3E%3Ccircle cx='26' cy='26' r='10'/%3E%3Cpath d='M26 12 V40 M12 26 H40 M16 16 L36 36 M36 16 L16 36'/%3E%3Cpath d='M0 0 L12 12 M52 0 L40 12 M0 52 L12 40 M52 52 L40 40' stroke-dasharray='2 2'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 52px 52px;
+
+  --c-bg-base: #a3430d;
+  --c-bg-vignette-hi: rgba(255, 176, 102, 0.3);
+  --c-bg-vignette-lo: rgba(54, 18, 2, 0.52);
+  --c-on-bg-text: #fff4eb;
+
+  --c-bar-grad: linear-gradient(180deg, #ff9b5c 0%, #fd7c2e 48%, #e06116 51%, #c44e0a 100%);
+  --c-bar-border: #6e2702;
+  --c-bar-text: #fffaf5;
+  --c-bar-text-shadow: 0 -1px 1px rgba(92, 30, 0, 0.72);
+  --c-bar-sub: #ffe5cf;
+
+  --c-lcd-grad: linear-gradient(180deg, #fddbc2 0%, #ffecde 48%, #fff6ef 100%);
+  --c-lcd-border: #7d2f05;
+  --c-lcd-text: #4a1c03;
+  --c-lcd-live-grad: linear-gradient(180deg, #ffd0ad 0%, #ffe6d4 48%, #fff5ed 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #752c05 0%, #8f390a 46%, #ab4711 100%);
+  --c-groove-border: #4d1b02;
+  --c-groove-text: #ffefe3;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --c-modal-groove-grad: linear-gradient(180deg, #f0c9ad 0%, #f7dac5 48%, #fce9dc 100%);
+  --c-modal-groove-border: #ba784c;
+  --c-modal-groove-text: #4d1f04;
+
+  --c-header-grad: linear-gradient(180deg, #ff8f4a 0%, #f06818 52%, #b84506 100%);
+  --c-header-today-grad: linear-gradient(180deg, #ffa366 0%, #fd7c2e 52%, #cc500a 100%);
+  --c-header-border: #662300;
+  --c-header-text: #fffaf6;
+  --c-header-sub: #ffe3cc;
+  --c-stitch: rgba(255, 238, 204, 0.54);
+  --c-today-ring: rgba(255, 214, 102, 0.95);
+  --c-today-glow: rgba(253, 124, 46, 0.4);
+
+  --c-paper-bg: #fff3ea;
+  --c-paper-line: #f2d7c2;
+  --c-paper-margin: rgba(224, 92, 16, 0.3);
+  --c-card-outer-border: #7a2f06;
+  --c-page-1: #fce6d5;
+  --c-page-2: #ad683e;
+  --c-page-3: #f7dbc5;
+  --c-page-4: #874b27;
+
+  --c-lesson-grad: linear-gradient(180deg, #fffdfb 0%, #fff4ec 54%, #fce5d4 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(255, 166, 105, 0.42) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #ffefe3 58%, #fddac0 100%);
+  --c-lesson-border: #dfa680;
+  --c-ink: #381704;
+  --c-ink-muted: #7d4828;
+
+  --c-chip-grad: linear-gradient(180deg, #fbdac2 0%, #ffefe3 100%);
+  --c-chip-border: #d99c73;
+  --c-chip-text: #4d1e04;
+
+  --c-modal-body: #f2d6c2;
+  --c-panel-grad: linear-gradient(180deg, #fffcfa 0%, #fdefe4 100%);
+  --c-panel-border: #d49d79;
+  --c-input-bg: linear-gradient(180deg, #fae8dc 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #b87951;
+
+  --c-accent-main: #d95b12;
+  --c-accent-bright: #fd7c2e;
+  --c-accent-grad: linear-gradient(180deg, #ffa366 0%, #fd7c2e 49%, #d6570d 50%, #eb691c 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 214, 170, 0.88) 0%, transparent 74%), linear-gradient(180deg, #ffb482 0%, #ff8b42 49%, #e36114 50%, #f77628 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #e3681e 0%, #c44e0a 49%, #9e3b04 50%, #b54608 100%);
+  --c-accent-border: #7a2d02;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #d99b26 0%, #a36c08 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #fff8f2 0%, #fce8d9 49%, #f5d2b8 50%, #ebc0a0 100%);
+  --c-sec-btn-border: #a6663c;
+  --c-sec-btn-text: #3b1703;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 198, 145, 0.92) 0%, transparent 75%), linear-gradient(180deg, #fff6ee 0%, #ffe2cc 49%, #ffc9a1 50%, #fcb481 100%);
+  --c-sec-hover-border: #c9520c;
+  --c-sec-hover-text: #290e00;
+  --c-sec-active-grad: linear-gradient(180deg, #ffe0c7 0%, #fcc397 49%, #f5a469 50%, #e88b48 100%);
+  --c-btn-glow: rgba(253, 124, 46, 0.7);
+  --c-progress-grad: linear-gradient(180deg, #ffd2ad 0%, #ff944d 45%, #d6550b 50%, #fd7c2e 100%);
+}
+
+/* ---------------------------------------------------------------------
+   4. BLACK (#1a1a1a) — Obsidian Nocturne (Обсидиановый ноктюрн)
+   Фон: готический квадрифолий и узор дамасской стали
+   Верхняя панель: часовые «Женевские волны» и накатка титана
+   Панели пар: карбоновые микро-соты на тёмном сланце
+   --------------------------------------------------------------------- */
+html[data-color="black"],
+.cp-black {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23d4dce8' stroke-opacity='0.11' stroke-width='0.85'%3E%3Cpath d='M30 3 L57 30 L30 57 L3 30 Z'/%3E%3Ccircle cx='30' cy='21' r='7'/%3E%3Ccircle cx='30' cy='39' r='7'/%3E%3Ccircle cx='21' cy='30' r='7'/%3E%3Ccircle cx='39' cy='30' r='7'/%3E%3Ccircle cx='30' cy='30' r='3' stroke='%23e2c792' stroke-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 60px 60px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='0.85'%3E%3Cpath d='M-8 24 Q8 12 24 0 M0 24 Q16 12 32 0 M8 24 Q24 12 40 0'/%3E%3Cpath d='M0 6 H32 M0 18 H32' stroke-opacity='0.05' stroke-dasharray='2 2'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 32px 24px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='34' viewBox='0 0 40 34'%3E%3Cg fill='none' stroke='%23dce4f2' stroke-opacity='0.065' stroke-width='0.8'%3E%3Cpath d='M10 0 L20 6 L20 17 L10 23 L0 17 L0 6 Z M30 0 L40 6 L40 17 L30 23 L20 17 L20 6 Z M20 17 L30 23 L30 34 L10 34 L10 23 Z'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 40px 34px;
+
+  --c-bg-base: #111215;
+  --c-bg-vignette-hi: rgba(160, 175, 200, 0.12);
+  --c-bg-vignette-lo: rgba(0, 0, 0, 0.68);
+  --c-on-bg-text: #d8dee8;
+
+  --c-bar-grad: linear-gradient(180deg, #2d3036 0%, #1f2126 48%, #1a1a1a 51%, #111215 100%);
+  --c-bar-border: #050507;
+  --c-bar-text: #f2f4f8;
+  --c-bar-text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.9);
+  --c-bar-sub: #a3adbd;
+
+  --c-lcd-grad: linear-gradient(180deg, #101216 0%, #171a20 48%, #1e222a 100%);
+  --c-lcd-border: #3a404c;
+  --c-lcd-text: #e4e9f2;
+  --c-lcd-live-grad: linear-gradient(180deg, #18202c 0%, #202b3b 48%, #263347 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #0d0e11 0%, #15171c 46%, #1d2026 100%);
+  --c-groove-border: #343944;
+  --c-groove-text: #c8d0de;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85);
+  --c-modal-groove-grad: linear-gradient(180deg, #121418 0%, #191c22 48%, #21252d 100%);
+  --c-modal-groove-border: #383e4a;
+  --c-modal-groove-text: #cfd6e3;
+
+  --c-header-grad: linear-gradient(180deg, #2f3238 0%, #1a1a1a 54%, #101114 100%);
+  --c-header-today-grad: linear-gradient(180deg, #3b404a 0%, #23262d 54%, #15171c 100%);
+  --c-header-border: #050608;
+  --c-header-text: #f3f5f9;
+  --c-header-sub: #a6b0c0;
+  --c-stitch: rgba(215, 224, 238, 0.3);
+  --c-today-ring: rgba(218, 188, 122, 0.9);
+  --c-today-glow: rgba(218, 188, 122, 0.25);
+
+  --c-paper-bg: #1b1d22;
+  --c-paper-line: #282c34;
+  --c-paper-margin: rgba(212, 175, 106, 0.26);
+  --c-card-outer-border: #383d47;
+  --c-page-1: #23262d;
+  --c-page-2: #0d0e11;
+  --c-page-3: #1e2127;
+  --c-page-4: #08090b;
+
+  --c-lesson-grad: linear-gradient(180deg, #2a2e36 0%, #23262d 54%, #1c1f25 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(190, 206, 232, 0.18) 0%, transparent 75%), linear-gradient(180deg, #343943 0%, #2a2e37 58%, #22262e 100%);
+  --c-lesson-border: #3f4552;
+  --c-ink: #edf1f7;
+  --c-ink-muted: #9ca6b8;
+
+  --c-chip-grad: linear-gradient(180deg, #16181d 0%, #20242b 100%);
+  --c-chip-border: #434957;
+  --c-chip-text: #dce3ef;
+
+  --c-modal-body: #131519;
+  --c-panel-grad: linear-gradient(180deg, #242830 0%, #1c1f26 100%);
+  --c-panel-border: #393f4b;
+  --c-input-bg: linear-gradient(180deg, #131519 0%, #181b21 30%, #1a1d24 100%);
+  --c-input-border: #434a58;
+
+  --c-accent-main: #3a404d;
+  --c-accent-bright: #9fb0c9;
+  --c-accent-grad: linear-gradient(180deg, #525968 0%, #343944 49%, #1a1a1a 50%, #282c34 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(210, 224, 248, 0.38) 0%, transparent 74%), linear-gradient(180deg, #646d80 0%, #434a57 49%, #252830 50%, #353a45 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #2e323b 0%, #1d2026 49%, #111216 50%, #191b20 100%);
+  --c-accent-border: #5a6375;
+  --c-accent-on-text: #f5f7fb;
+  --c-parity-even-grad: linear-gradient(180deg, #6e5a38 0%, #4a3b22 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #383d47 0%, #2c3038 49%, #20232a 50%, #1a1c22 100%);
+  --c-sec-btn-border: #4d5463;
+  --c-sec-btn-text: #eaeef5;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(205, 220, 245, 0.34) 0%, transparent 75%), linear-gradient(180deg, #49505e 0%, #393f4b 49%, #2b303a 50%, #242830 100%);
+  --c-sec-hover-border: #96a6c2;
+  --c-sec-hover-text: #ffffff;
+  --c-sec-active-grad: linear-gradient(180deg, #262a32 0%, #1d2027 49%, #15171c 50%, #111317 100%);
+  --c-btn-glow: rgba(188, 206, 238, 0.45);
+  --c-progress-grad: linear-gradient(180deg, #d8e2f2 0%, #8f9eb5 45%, #4a5363 50%, #6d798f 100%);
+}
+
+/* ---------------------------------------------------------------------
+   5. GLACIAL WHITE (#EBF4FA) — Boreal Frostglass (Полярный хрусталь)
+   Фон: 6-лучевые дендриты снежинок на арктическом льду
+   Верхняя панель: призматические грани горного хрусталя (#EBF4FA)
+   Панели пар: морозные перья инея на ледниковом фарфоре
+   --------------------------------------------------------------------- */
+html[data-color="glacial-white"],
+.cp-glacial-white {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.65' stroke-width='1.05'%3E%3Cpath d='M32 6 V58 M9.5 19 L54.5 45 M54.5 19 L9.5 45'/%3E%3Cpath d='M27 13 L32 18 L37 13 M27 51 L32 46 L37 51 M14 27 L20 25 L18 19 M50 37 L44 39 L46 45 M46 19 L44 25 L50 27 M18 45 L20 39 L14 37'/%3E%3Cpolygon points='32,24 39,28 39,36 32,40 25,36 25,28' stroke='%232e6fa3' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 64px 64px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26' viewBox='0 0 48 26'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.82' stroke-width='0.95'%3E%3Cpath d='M0 26 L12 4 L24 22 L36 2 L48 26 Z M12 4 L24 0 L36 2'/%3E%3Cpath d='M0 13 L12 4 L24 13 L36 2 L48 13' stroke='%23397cb3' stroke-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 48px 26px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%23337ab5' stroke-opacity='0.1' stroke-width='0.8'%3E%3Cpath d='M6 46 Q18 28 42 8 M16 34 L14 25 M24 25 L23 16 M32 17 L32 10 M20 36 L29 35 M28 27 L37 26'/%3E%3Cpath d='M42 38 L44 42 L48 44 L44 46 L42 50 L40 46 L36 44 L40 42 Z'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 52px 52px;
+
+  --c-bg-base: #b8d2e6;
+  --c-bg-vignette-hi: rgba(255, 255, 255, 0.45);
+  --c-bg-vignette-lo: rgba(52, 102, 145, 0.36);
+  --c-bg-scrim-top: rgba(16, 44, 72, 0.14);
+  --c-bg-scrim-bot: rgba(12, 36, 62, 0.26);
+  --c-on-bg-text: #0d273d;
+
+  --c-bar-grad: linear-gradient(180deg, #fafdff 0%, #EBF4FA 48%, #d7e9f5 51%, #c6dfef 100%);
+  --c-bar-border: #7da6c4;
+  --c-bar-text: #0f2c45;
+  --c-bar-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92);
+  --c-bar-sub: #3b6385;
+
+  --c-lcd-grad: linear-gradient(180deg, #d3e7f5 0%, #e7f3fb 48%, #f5faff 100%);
+  --c-lcd-border: #7da5c4;
+  --c-lcd-text: #0e2d47;
+  --c-lcd-live-grad: linear-gradient(180deg, #bce0fa 0%, #dcf0fe 48%, #eff8ff 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #9ec0d9 0%, #b7d3e8 46%, #cce2f2 100%);
+  --c-groove-border: #6892b3;
+  --c-groove-text: #102e47;
+  --c-groove-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.82);
+  --c-modal-groove-grad: linear-gradient(180deg, #bdd6ea 0%, #d2e5f4 48%, #e4f0fa 100%);
+  --c-modal-groove-border: #7fa7c7;
+  --c-modal-groove-text: #102e47;
+
+  --c-header-grad: linear-gradient(180deg, #f4faff 0%, #EBF4FA 46%, #cbe1f2 100%);
+  --c-header-today-grad: linear-gradient(180deg, #ffffff 0%, #d8ecfa 48%, #b5d6f0 100%);
+  --c-header-border: #78a3c4;
+  --c-header-text: #0d2b45;
+  --c-header-sub: #365f82;
+  --c-stitch: rgba(56, 114, 166, 0.34);
+  --c-today-ring: rgba(56, 148, 224, 0.92);
+  --c-today-glow: rgba(72, 164, 238, 0.34);
+
+  --c-paper-bg: #f6fbff;
+  --c-paper-line: #d8eaf7;
+  --c-paper-margin: rgba(66, 145, 214, 0.3);
+  --c-card-outer-border: #6f99ba;
+  --c-page-1: #eaf4fc;
+  --c-page-2: #7fa6c4;
+  --c-page-3: #e0eef9;
+  --c-page-4: #5f89ab;
+
+  --c-lesson-grad: linear-gradient(180deg, #ffffff 0%, #f4faff 54%, #e5f1fa 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(135, 206, 255, 0.45) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #ebf6ff 58%, #d6ecfc 100%);
+  --c-lesson-border: #9ec0dc;
+  --c-ink: #0e2840;
+  --c-ink-muted: #476b8a;
+
+  --c-chip-grad: linear-gradient(180deg, #d7eaf8 0%, #eef7fd 100%);
+  --c-chip-border: #91b8d6;
+  --c-chip-text: #10304d;
+
+  --c-modal-body: #DCEBF5;
+  --c-panel-grad: linear-gradient(180deg, #ffffff 0%, #eff7fd 100%);
+  --c-panel-border: #97bad6;
+  --c-input-bg: linear-gradient(180deg, #e7f2fa 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #7ca3c2;
+
+  --c-accent-main: #2d7ab8;
+  --c-accent-bright: #4da3e3;
+  --c-accent-grad: linear-gradient(180deg, #74bcf0 0%, #4596d1 49%, #2977b3 50%, #3888c4 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(205, 238, 255, 0.92) 0%, transparent 74%), linear-gradient(180deg, #8ccbf7 0%, #56a5de 49%, #3183c2 50%, #4496d4 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #4e97cf 0%, #3178b0 49%, #1f5c8c 50%, #286ca1 100%);
+  --c-accent-border: #1c5582;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #5b97b8 0%, #376f8f 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #ffffff 0%, #EBF4FA 49%, #d5e8f5 50%, #c3dced 100%);
+  --c-sec-btn-border: #6c96b8;
+  --c-sec-btn-text: #0e2a42;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(175, 226, 255, 0.95) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #e0f2fe 49%, #bfe3fc 50%, #a3d4f7 100%);
+  --c-sec-hover-border: #2c78b5;
+  --c-sec-hover-text: #061c30;
+  --c-sec-active-grad: linear-gradient(180deg, #d6ecfc 0%, #b2d8f7 49%, #8ec1eb 50%, #6ea8db 100%);
+  --c-btn-glow: rgba(74, 168, 238, 0.65);
+  --c-progress-grad: linear-gradient(180deg, #c7e9ff 0%, #6bb8f0 45%, #2b7ab8 50%, #4899d6 100%);
+}
+
+/* ---------------------------------------------------------------------
+   6. GOLDEN (#c59237) — Byzantine Aurum (Имперская филигрань)
+   Фон: византийская парчовая решётка и геральдические медальоны
+   Верхняя панель: классический золотой меандр на латуни
+   Панели пар: гильоше солнечных лучей и уголки переплёта
+   --------------------------------------------------------------------- */
+html[data-color="golden"],
+.cp-golden {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffe9a8' stroke-opacity='0.24' stroke-width='0.9'%3E%3Cpath d='M32 0 C44 14 44 18 32 32 C20 18 20 14 32 0 Z M32 32 C44 46 44 50 32 64 C20 50 20 46 32 32 Z M0 32 C14 20 18 20 32 32 C18 44 14 44 0 32 Z M32 32 C46 20 50 20 64 32 C50 44 46 44 32 32 Z'/%3E%3Ccircle cx='32' cy='16' r='3.2'/%3E%3Ccircle cx='32' cy='48' r='3.2'/%3E%3Ccircle cx='16' cy='32' r='3.2'/%3E%3Ccircle cx='48' cy='32' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 64px 64px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cg fill='none' stroke='%23fff6d6' stroke-opacity='0.28' stroke-width='1'%3E%3Cpath d='M0 20 H24 V6 H8 V15 H18 V10 H13'/%3E%3Cpath d='M24 20 H32 M0 3 H32' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 32px 24px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%239e6f18' stroke-opacity='0.105' stroke-width='0.8'%3E%3Ccircle cx='24' cy='24' r='9'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3Cpath d='M24 11 V15 M24 33 V37 M11 24 H15 M33 24 H37 M15 15 L18 18 M30 30 L33 33 M33 15 L30 18 M18 30 L15 33'/%3E%3Cpath d='M3 11 V3 H11 M37 3 H45 V11 M45 37 V45 H37 M11 45 H3 V37'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 48px 48px;
+
+  --c-bg-base: #704f15;
+  --c-bg-vignette-hi: rgba(247, 206, 104, 0.28);
+  --c-bg-vignette-lo: rgba(36, 23, 3, 0.54);
+  --c-on-bg-text: #fff7e0;
+
+  --c-bar-grad: linear-gradient(180deg, #e0b256 0%, #c59237 48%, #ab7b24 51%, #916518 100%);
+  --c-bar-border: #4f3507;
+  --c-bar-text: #fffdf5;
+  --c-bar-text-shadow: 0 -1px 1px rgba(64, 40, 2, 0.76);
+  --c-bar-sub: #fff0c7;
+
+  --c-lcd-grad: linear-gradient(180deg, #f2dfb3 0%, #faefd4 48%, #fff9eb 100%);
+  --c-lcd-border: #61420b;
+  --c-lcd-text: #3b2704;
+  --c-lcd-live-grad: linear-gradient(180deg, #f5da98 0%, #fcedc5 48%, #fff8e6 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #593e0e 0%, #735116 46%, #8c6520 100%);
+  --c-groove-border: #3b2705;
+  --c-groove-text: #fff5d9;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  --c-modal-groove-grad: linear-gradient(180deg, #e3cfa1 0%, #efe0be 48%, #f7eed8 100%);
+  --c-modal-groove-border: #a6843f;
+  --c-modal-groove-text: #3d2905;
+
+  --c-header-grad: linear-gradient(180deg, #d6a447 0%, #b88429 52%, #8a5e13 100%);
+  --c-header-today-grad: linear-gradient(180deg, #e6b65a 0%, #c59237 52%, #996b19 100%);
+  --c-header-border: #4a3005;
+  --c-header-text: #fffdf6;
+  --c-header-sub: #ffefc4;
+  --c-stitch: rgba(255, 245, 204, 0.54);
+  --c-today-ring: rgba(255, 224, 115, 0.96);
+  --c-today-glow: rgba(197, 146, 55, 0.42);
+
+  --c-paper-bg: #fdf7e7;
+  --c-paper-line: #eadbb8;
+  --c-paper-margin: rgba(184, 126, 26, 0.3);
+  --c-card-outer-border: #63450e;
+  --c-page-1: #f7ebd0;
+  --c-page-2: #9c7a3c;
+  --c-page-3: #f2e2be;
+  --c-page-4: #785b25;
+
+  --c-lesson-grad: linear-gradient(180deg, #fffefb 0%, #fbf4e3 54%, #f4e6c6 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(242, 196, 98, 0.42) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #fcf2da 58%, #f5e1b3 100%);
+  --c-lesson-border: #ccb076;
+  --c-ink: #2e1f05;
+  --c-ink-muted: #6e5322;
+
+  --c-chip-grad: linear-gradient(180deg, #f2dfb6 0%, #fbf2dc 100%);
+  --c-chip-border: #c7a663;
+  --c-chip-text: #3d2905;
+
+  --c-modal-body: #eadbbc;
+  --c-panel-grad: linear-gradient(180deg, #fffdf9 0%, #faf1dc 100%);
+  --c-panel-border: #c2a56b;
+  --c-input-bg: linear-gradient(180deg, #f5ead2 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #a6884b;
+
+  --c-accent-main: #ad7c24;
+  --c-accent-bright: #c59237;
+  --c-accent-grad: linear-gradient(180deg, #e3b559 0%, #c59237 49%, #9e6f1b 50%, #b38127 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 232, 168, 0.88) 0%, transparent 74%), linear-gradient(180deg, #f0c46c 0%, #d4a042 49%, #ad7b20 50%, #c28e2f 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #bd8b31 0%, #9c6e1b 49%, #7a530f 50%, #8f6316 100%);
+  --c-accent-border: #5e4009;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #9e7440 0%, #6e4d23 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #fffbf0 0%, #f7ebd2 49%, #ebd8b0 50%, #dec695 100%);
+  --c-sec-btn-border: #96773a;
+  --c-sec-btn-text: #302004;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(250, 212, 125, 0.9) 0%, transparent 75%), linear-gradient(180deg, #fff9eb 0%, #fae7be 49%, #f2d291 50%, #e8c072 100%);
+  --c-sec-hover-border: #a3741c;
+  --c-sec-hover-text: #211500;
+  --c-sec-active-grad: linear-gradient(180deg, #f5e1b5 0%, #e8c987 49%, #d6af5e 50%, #c49a45 100%);
+  --c-btn-glow: rgba(208, 156, 56, 0.7);
+  --c-progress-grad: linear-gradient(180deg, #ffe6a3 0%, #dba846 45%, #a17119 50%, #c59237 100%);
+}
+
+/* ---------------------------------------------------------------------
+   7. CORAL (#FF6F61) — Pacifica Shibori (Коралловый риф)
+   Фон: японские океанские волны Сэйгайха и жемчужные капли
+   Верхняя панель: перламутровые рёбра раковины наутилуса
+   Панели пар: органические контуры рифа и морской пены
+   --------------------------------------------------------------------- */
+html[data-color="coral"],
+.cp-coral {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='36' viewBox='0 0 56 36'%3E%3Cg fill='none' stroke='%23ffe6e3' stroke-opacity='0.24' stroke-width='0.9'%3E%3Cpath d='M0 36 A28 28 0 0 1 56 36 M8 36 A20 20 0 0 1 48 36 M16 36 A12 12 0 0 1 40 36'/%3E%3Cpath d='M-28 18 A28 28 0 0 1 28 18 M28 18 A28 28 0 0 1 84 18 M-20 18 A20 20 0 0 1 20 18 M36 18 A20 20 0 0 1 76 18 M-12 18 A12 12 0 0 1 12 18 M44 18 A12 12 0 0 1 68 18'/%3E%3Ccircle cx='28' cy='31' r='1.6' fill='%23fff0ed' fill-opacity='0.28' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 56px 36px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26' viewBox='0 0 36 26'%3E%3Cg fill='none' stroke='%23fff2f0' stroke-opacity='0.26' stroke-width='0.9'%3E%3Cpath d='M18 26 C18 14 8 6 0 4 M18 26 C18 12 13 4 9 0 M18 26 V0 M18 26 C18 12 23 4 27 0 M18 26 C18 14 28 6 36 4'/%3E%3Ccircle cx='18' cy='5' r='1.3' fill='%23ffffff' fill-opacity='0.3' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 36px 26px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cg fill='none' stroke='%23cc473b' stroke-opacity='0.095' stroke-width='0.85'%3E%3Cpath d='M0 15 C14 8 22 22 36 15 C43 11 47 13 50 15 M0 37 C14 30 22 44 36 37 C43 33 47 35 50 37'/%3E%3Cpath d='M22 36 C22 28 28 24 31 18 M25 27 C20 24 18 21 17 18'/%3E%3Ccircle cx='12' cy='26' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 50px 50px;
+
+  --c-bg-base: #a33b31;
+  --c-bg-vignette-hi: rgba(255, 168, 158, 0.3);
+  --c-bg-vignette-lo: rgba(54, 14, 10, 0.5);
+  --c-on-bg-text: #fff3f2;
+
+  --c-bar-grad: linear-gradient(180deg, #ff8f85 0%, #FF6F61 48%, #e35547 51%, #c94336 100%);
+  --c-bar-border: #701d15;
+  --c-bar-text: #fffaf9;
+  --c-bar-text-shadow: 0 -1px 1px rgba(92, 20, 14, 0.72);
+  --c-bar-sub: #ffe3e0;
+
+  --c-lcd-grad: linear-gradient(180deg, #fdd5d0 0%, #ffebe8 48%, #fff6f5 100%);
+  --c-lcd-border: #80241b;
+  --c-lcd-text: #4a140f;
+  --c-lcd-live-grad: linear-gradient(180deg, #ffc7c2 0%, #ffe3e0 48%, #fff5f4 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #78231b 0%, #942f26 46%, #b03d33 100%);
+  --c-groove-border: #4f140e;
+  --c-groove-text: #ffecea;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --c-modal-groove-grad: linear-gradient(180deg, #f0c2bd 0%, #f7d6d2 48%, #fce7e5 100%);
+  --c-modal-groove-border: #ba736c;
+  --c-modal-groove-text: #4d1712;
+
+  --c-header-grad: linear-gradient(180deg, #ff8377 0%, #eb5a4c 52%, #b5382c 100%);
+  --c-header-today-grad: linear-gradient(180deg, #ff988e 0%, #FF6F61 52%, #cc4639 100%);
+  --c-header-border: #691912;
+  --c-header-text: #fffaf9;
+  --c-header-sub: #ffe0dc;
+  --c-stitch: rgba(255, 236, 232, 0.54);
+  --c-today-ring: rgba(255, 212, 140, 0.94);
+  --c-today-glow: rgba(255, 111, 97, 0.4);
+
+  --c-paper-bg: #fff2f0;
+  --c-paper-line: #f2d4d0;
+  --c-paper-margin: rgba(224, 78, 65, 0.28);
+  --c-card-outer-border: #7a261e;
+  --c-page-1: #fce3e0;
+  --c-page-2: #ab635c;
+  --c-page-3: #f7d7d3;
+  --c-page-4: #854640;
+
+  --c-lesson-grad: linear-gradient(180deg, #fffdfd 0%, #fff3f2 54%, #fce1de 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(255, 156, 146, 0.42) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #ffecea 58%, #fdd5d0 100%);
+  --c-lesson-border: #de9f99;
+  --c-ink: #38120e;
+  --c-ink-muted: #7d433d;
+
+  --c-chip-grad: linear-gradient(180deg, #fad5d0 0%, #ffecea 100%);
+  --c-chip-border: #d6968f;
+  --c-chip-text: #4d1712;
+
+  --c-modal-body: #f2d3cf;
+  --c-panel-grad: linear-gradient(180deg, #fffcfc 0%, #fdeCEa 100%);
+  --c-panel-border: #d49892;
+  --c-input-bg: linear-gradient(180deg, #fae6e3 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #b8756e;
+
+  --c-accent-main: #d94f41;
+  --c-accent-bright: #FF6F61;
+  --c-accent-grad: linear-gradient(180deg, #ff948a 0%, #FF6F61 49%, #d64b3e 50%, #eb5c4e 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 208, 202, 0.88) 0%, transparent 74%), linear-gradient(180deg, #ffa69e 0%, #ff7f73 49%, #e35446 50%, #f7685a 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #e05c4f 0%, #c24236 49%, #9c2f24 50%, #b3392d 100%);
+  --c-accent-border: #7a2018;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #3f9690 0%, #246964 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #fff7f6 0%, #fce5e3 49%, #f5cbc7 50%, #ebb8b3 100%);
+  --c-sec-btn-border: #a66059;
+  --c-sec-btn-text: #3b130f;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 186, 179, 0.92) 0%, transparent 75%), linear-gradient(180deg, #fff4f3 0%, #ffdedb 49%, #ffc0ba 50%, #faa8a0 100%);
+  --c-sec-hover-border: #c94438;
+  --c-sec-hover-text: #290906;
+  --c-sec-active-grad: linear-gradient(180deg, #ffdad6 0%, #fabab4 49%, #f2978f 50%, #e37c73 100%);
+  --c-btn-glow: rgba(255, 111, 97, 0.7);
+  --c-progress-grad: linear-gradient(180deg, #ffc9c4 0%, #ff877a 45%, #d4483b 50%, #FF6F61 100%);
+}
+
+/* ---------------------------------------------------------------------
+   8. GREEN (#06392f) — Malachite Herbarium (Малахитовый кабинет)
+   Фон: концентрические кольца малахита и викторианский папоротник
+   Верхняя панель: резная ботаническая лоза по тёмному изумруду
+   Панели пар: прожилки гербарных листьев на шалфейном велуме
+   --------------------------------------------------------------------- */
+html[data-color="green"],
+.cp-green {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2388ebd0' stroke-opacity='0.2' stroke-width='0.9'%3E%3Cpath d='M0 32 C16 14 48 14 64 32 C48 50 16 50 0 32 Z M10 32 C22 20 42 20 54 32 C42 44 22 44 10 32 Z'/%3E%3Cellipse cx='32' cy='32' rx='8' ry='5'/%3E%3Cpath d='M32 4 V16 M32 8 L27 5 M32 12 L37 9 M32 60 V48 M32 56 L27 59 M32 52 L37 55' stroke='%23ebd28a' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 64px 64px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24' viewBox='0 0 44 24'%3E%3Cg fill='none' stroke='%23a2f2dc' stroke-opacity='0.22' stroke-width='0.9'%3E%3Cpath d='M0 12 C11 3 33 21 44 12'/%3E%3Cpath d='M11 8 C9 4 14 3 16 7 C14 9 12 9 11 8 Z M33 16 C31 20 36 21 38 17 C36 15 34 15 33 16 Z M22 12 C20 7 25 6 27 10'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 44px 24px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%2306392f' stroke-opacity='0.095' stroke-width='0.8'%3E%3Cpath d='M26 8 C35 18 35 34 26 44 C17 34 17 18 26 8 Z'/%3E%3Cpath d='M26 8 V44 M26 18 L32 14 M26 24 L19 19 M26 30 L32 25 M26 36 L20 31'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 52px 52px;
+
+  --c-bg-base: #06392f;
+  --c-bg-vignette-hi: rgba(45, 168, 138, 0.24);
+  --c-bg-vignette-lo: rgba(1, 18, 14, 0.6);
+  --c-on-bg-text: #e6faf5;
+
+  --c-bar-grad: linear-gradient(180deg, #0f5e4e 0%, #09473b 48%, #06392f 51%, #04261f 100%);
+  --c-bar-border: #021712;
+  --c-bar-text: #effcf8;
+  --c-bar-text-shadow: 0 -1px 1px rgba(0, 18, 14, 0.82);
+  --c-bar-sub: #b0e3d5;
+
+  --c-lcd-grad: linear-gradient(180deg, #c7e8df 0%, #ddf3ed 48%, #edf9f6 100%);
+  --c-lcd-border: #042921;
+  --c-lcd-text: #06332a;
+  --c-lcd-live-grad: linear-gradient(180deg, #b0e8d8 0%, #d2f7ec 48%, #e8fcf6 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #052e26 0%, #0a4539 46%, #11594b 100%);
+  --c-groove-border: #021a15;
+  --c-groove-text: #d7f5ec;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  --c-modal-groove-grad: linear-gradient(180deg, #b3d4cb 0%, #cae3dc 48%, #dceee9 100%);
+  --c-modal-groove-border: #5c8c7f;
+  --c-modal-groove-text: #08362c;
+
+  --c-header-grad: linear-gradient(180deg, #106150 0%, #06392f 54%, #03241d 100%);
+  --c-header-today-grad: linear-gradient(180deg, #167a65 0%, #0b4f41 54%, #053027 100%);
+  --c-header-border: #021712;
+  --c-header-text: #effcf8;
+  --c-header-sub: #b4e6d8;
+  --c-stitch: rgba(182, 240, 222, 0.42);
+  --c-today-ring: rgba(224, 186, 92, 0.92);
+  --c-today-glow: rgba(22, 160, 130, 0.34);
+
+  --c-paper-bg: #ebf5f2;
+  --c-paper-line: #c9e0da;
+  --c-paper-margin: rgba(12, 105, 86, 0.28);
+  --c-card-outer-border: #06392f;
+  --c-page-1: #e0efeA;
+  --c-page-2: #4b7a6f;
+  --c-page-3: #d4e8e2;
+  --c-page-4: #2f594f;
+
+  --c-lesson-grad: linear-gradient(180deg, #fafefd 0%, #eef7f4 54%, #deeee9 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(88, 204, 174, 0.38) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #e6f5f0 58%, #cfeae1 100%);
+  --c-lesson-border: #82b3a5;
+  --c-ink: #062922;
+  --c-ink-muted: #396359;
+
+  --c-chip-grad: linear-gradient(180deg, #cce6de 0%, #e6f5f0 100%);
+  --c-chip-border: #7cad9f;
+  --c-chip-text: #08362c;
+
+  --c-modal-body: #cde3dc;
+  --c-panel-grad: linear-gradient(180deg, #fafefd 0%, #e8f4f0 100%);
+  --c-panel-border: #7eab9e;
+  --c-input-bg: linear-gradient(180deg, #e1f0ec 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #5e8f82;
+
+  --c-accent-main: #0c5c4c;
+  --c-accent-bright: #189c82;
+  --c-accent-grad: linear-gradient(180deg, #248f79 0%, #0f6150 49%, #06392f 50%, #0b4d3f 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(130, 238, 212, 0.82) 0%, transparent 74%), linear-gradient(180deg, #32a68e 0%, #167561 49%, #09473b 50%, #105e4e 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #166e5c 0%, #0b4a3d 49%, #042921 50%, #083b30 100%);
+  --c-accent-border: #03211b;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #2b7a58 0%, #164f36 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #f1faf7 0%, #dfF0ea 49%, #c7e0d8 50%, #b5d4ca 100%);
+  --c-sec-btn-border: #4a786c;
+  --c-sec-btn-text: #062922;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(132, 232, 206, 0.9) 0%, transparent 75%), linear-gradient(180deg, #edfaf6 0%, #cdeee4 49%, #aaded0 50%, #8ecbbd 100%);
+  --c-sec-hover-border: #0e6352;
+  --c-sec-hover-text: #031c17;
+  --c-sec-active-grad: linear-gradient(180deg, #ccebe2 0%, #a7d9ca 49%, #80bfaD 50%, #63a693 100%);
+  --c-btn-glow: rgba(24, 168, 138, 0.65);
+  --c-progress-grad: linear-gradient(180deg, #9cf0da 0%, #2ca88d 45%, #06392f 50%, #147560 100%);
+}
+
+/* ---------------------------------------------------------------------
+   9. RETRO (#a967eb) — Arcade Memphis '84 (Ретро-синтвейв 84)
+   Фон: Мемфис-зигзаги, треугольники и неоновые кольца 80-х
+   Верхняя панель: спектр аналогового эквалайзера и лазерная сетка
+   Панели пар: изометрические 3D-кубы аркадных автоматов
+   --------------------------------------------------------------------- */
+html[data-color="retro"],
+.cp-retro {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f2dcff' stroke-opacity='0.24' stroke-width='1.05'%3E%3Cpath d='M6 16 L12 10 L18 16 L24 10 L30 16'/%3E%3Cpolygon points='46,10 56,24 40,26' stroke='%237ef4ff' stroke-opacity='0.22'/%3E%3Ccircle cx='18' cy='44' r='7'/%3E%3Ccircle cx='18' cy='44' r='2.2' fill='%23ff9de6' fill-opacity='0.25' stroke='none'/%3E%3Cpath d='M42 44 H52 M47 39 V49 M34 56 L40 50 L46 56 L52 50'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 64px 64px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cg fill='none' stroke='%23f7e8ff' stroke-opacity='0.25' stroke-width='1'%3E%3Cpath d='M3 22 V14 M7 22 V8 M11 22 V16 M15 22 V5 M19 22 V12 M23 22 V9 M27 22 V17' stroke-dasharray='2 1.5'/%3E%3Cpath d='M0 3 H32' stroke='%2385f7ff' stroke-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 32px 24px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='42' viewBox='0 0 48 42'%3E%3Cg fill='none' stroke='%237b35c4' stroke-opacity='0.095' stroke-width='0.8'%3E%3Cpath d='M24 0 L48 14 V42 L24 28 L0 42 V14 Z M24 0 V28 M0 14 L24 28 L48 14'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 48px 42px;
+
+  --c-bg-base: #622d9e;
+  --c-bg-vignette-hi: rgba(208, 150, 255, 0.3);
+  --c-bg-vignette-lo: rgba(26, 8, 51, 0.54);
+  --c-on-bg-text: #f7eeff;
+
+  --c-bar-grad: linear-gradient(180deg, #c288fa 0%, #a967eb 48%, #8f4ad6 51%, #7835bd 100%);
+  --c-bar-border: #3c1469;
+  --c-bar-text: #fdfaff;
+  --c-bar-text-shadow: 0 -1px 1px rgba(46, 12, 84, 0.74);
+  --c-bar-sub: #eedcff;
+
+  --c-lcd-grad: linear-gradient(180deg, #e5d2fc 0%, #f1e6fe 48%, #f9f4ff 100%);
+  --c-lcd-border: #491a7d;
+  --c-lcd-text: #2a0d4d;
+  --c-lcd-live-grad: linear-gradient(180deg, #d7bdfc 0%, #eadbff 48%, #f6efff 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #451a75 0%, #5a2594 46%, #6f33b0 100%);
+  --c-groove-border: #2a0c4d;
+  --c-groove-text: #f3e6ff;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --c-modal-groove-grad: linear-gradient(180deg, #d5bff0 0%, #e3d4f7 48%, #efe6fc 100%);
+  --c-modal-groove-border: #8e68bd;
+  --c-modal-groove-text: #2d1152;
+
+  --c-header-grad: linear-gradient(180deg, #b87af5 0%, #9650de 52%, #6d2db0 100%);
+  --c-header-today-grad: linear-gradient(180deg, #c993ff 0%, #a967eb 52%, #7f3bc7 100%);
+  --c-header-border: #381163;
+  --c-header-text: #fdfaff;
+  --c-header-sub: #ecdaff;
+  --c-stitch: rgba(242, 218, 255, 0.52);
+  --c-today-ring: rgba(114, 238, 255, 0.94);
+  --c-today-glow: rgba(169, 103, 235, 0.42);
+
+  --c-paper-bg: #f5effd;
+  --c-paper-line: #dfd0f7;
+  --c-paper-margin: rgba(154, 78, 230, 0.28);
+  --c-card-outer-border: #4a1c7d;
+  --c-page-1: #ece0fc;
+  --c-page-2: #8462ab;
+  --c-page-3: #e3d4f7;
+  --c-page-4: #63438a;
+
+  --c-lesson-grad: linear-gradient(180deg, #fefcff 0%, #f6f0fe 54%, #e9dcfb 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(196, 145, 255, 0.42) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #f2e8fe 58%, #e1cdfc 100%);
+  --c-lesson-border: #b89ae0;
+  --c-ink: #230e3d;
+  --c-ink-muted: #624387;
+
+  --c-chip-grad: linear-gradient(180deg, #e4d2fa 0%, #f4ebfe 100%);
+  --c-chip-border: #b08ede;
+  --c-chip-text: #2e1152;
+
+  --c-modal-body: #dfd0f5;
+  --c-panel-grad: linear-gradient(180deg, #fdfbff 0%, #f3ebfc 100%);
+  --c-panel-border: #b093d6;
+  --c-input-bg: linear-gradient(180deg, #eee3fc 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #9370c2;
+
+  --c-accent-main: #8c47d4;
+  --c-accent-bright: #a967eb;
+  --c-accent-grad: linear-gradient(180deg, #c68eff 0%, #a967eb 49%, #833dc9 50%, #9650de 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(232, 198, 255, 0.88) 0%, transparent 74%), linear-gradient(180deg, #d3a3ff 0%, #b678f5 49%, #8f47d6 50%, #a35ceB 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #9c59e0 0%, #7d38c2 49%, #5e229c 50%, #702eb3 100%);
+  --c-accent-border: #48177d;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #db58b8 0%, #a32c83 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #fbf7ff 0%, #efe4fc 49%, #decbf7 50%, #ceb5f0 100%);
+  --c-sec-btn-border: #7d57ab;
+  --c-sec-btn-text: #240e40;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(214, 172, 255, 0.92) 0%, transparent 75%), linear-gradient(180deg, #faf5ff 0%, #ead9fe 49%, #d4b5fc 50%, #c199f7 100%);
+  --c-sec-hover-border: #833dc9;
+  --c-sec-hover-text: #18062e;
+  --c-sec-active-grad: linear-gradient(180deg, #e5d1fc 0%, #cbaaf7 49%, #b184ed 50%, #9968db 100%);
+  --c-btn-glow: rgba(169, 103, 235, 0.72);
+  --c-progress-grad: linear-gradient(180deg, #e6c7ff 0%, #b878f7 45%, #7e37c4 50%, #a967eb 100%);
+}
+
+/* ---------------------------------------------------------------------
+   10. CHERRY (#C41230) — Kyoto Urushi Sakura (Алый лак Киото)
+   Фон: японский геометрический звёздный узор Асаноха
+   Верхняя панель: резной киноварный лак облачных завитков Цуйсю
+   Панели пар: пятилистные цветки сакуры на бумаге васи
+   --------------------------------------------------------------------- */
+html[data-color="cherry"],
+.cp-cherry {
+  --orn-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffd4dc' stroke-opacity='0.21' stroke-width='0.85'%3E%3Cpath d='M0 0 L56 56 M56 0 L0 56 M28 0 V56 M0 28 H56'/%3E%3Cpath d='M28 0 L42 14 L56 0 M56 28 L42 14 M56 28 L42 42 L56 56 M28 56 L42 42 M28 56 L14 42 L0 56 M0 28 L14 42 M0 28 L14 14 L0 0 M28 0 L14 14'/%3E%3Cpath d='M28 28 L42 14 M28 28 L42 42 M28 28 L14 42 M28 28 L14 14'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bg-size: 56px 56px;
+  --orn-bar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24' viewBox='0 0 44 24'%3E%3Cg fill='none' stroke='%23ffe0e6' stroke-opacity='0.24' stroke-width='0.95'%3E%3Cpath d='M2 18 C2 10 10 6 16 11 C20 14 17 19 13 17 C10 15 12 11 15 12 M24 16 C24 8 33 5 39 10 C43 14 39 19 35 17 C32 15 34 11 37 12'/%3E%3Cpath d='M0 22 Q11 19 22 22 T44 22' stroke-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-bar-size: 44px 24px;
+  --orn-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E%3Cg fill='none' stroke='%23b5102b' stroke-opacity='0.095' stroke-width='0.8'%3E%3Cpath d='M27 15 C29 10 33 10 32 16 C37 14 39 18 34 21 C38 24 36 28 31 26 C31 31 27 32 27 27 C27 32 23 31 23 26 C18 28 16 24 20 21 C15 18 17 14 22 16 C21 10 25 10 27 15 Z'/%3E%3Ccircle cx='27' cy='21' r='1.5'/%3E%3Cpath d='M8 42 C11 39 14 42 11 45 C8 44 7 43 8 42 Z M43 38 C46 36 48 39 45 42 C42 41 42 39 43 38 Z'/%3E%3C/g%3E%3C/svg%3E");
+  --orn-card-size: 54px 54px;
+
+  --c-bg-base: #78091c;
+  --c-bg-vignette-hi: rgba(235, 68, 96, 0.28);
+  --c-bg-vignette-lo: rgba(33, 2, 7, 0.58);
+  --c-on-bg-text: #ffedf0;
+
+  --c-bar-grad: linear-gradient(180deg, #e02847 0%, #C41230 48%, #a60d27 51%, #8a091f 100%);
+  --c-bar-border: #47030e;
+  --c-bar-text: #fff7f8;
+  --c-bar-text-shadow: 0 -1px 1px rgba(59, 2, 12, 0.8);
+  --c-bar-sub: #ffd1d9;
+
+  --c-lcd-grad: linear-gradient(180deg, #fad2d9 0%, #ffe6ea 48%, #fff5f7 100%);
+  --c-lcd-border: #590513;
+  --c-lcd-text: #450611;
+  --c-lcd-live-grad: linear-gradient(180deg, #fcc2cc 0%, #ffe0e6 48%, #fff2f5 100%);
+
+  --c-groove-grad: linear-gradient(180deg, #540613 0%, #6e0a1b 46%, #871024 100%);
+  --c-groove-border: #36020b;
+  --c-groove-text: #ffe6ea;
+  --c-groove-text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  --c-modal-groove-grad: linear-gradient(180deg, #ebbec6 0%, #f5d3d9 48%, #fbe6ea 100%);
+  --c-modal-groove-border: #b36b78;
+  --c-modal-groove-text: #470813;
+
+  --c-header-grad: linear-gradient(180deg, #db2342 0%, #C41230 50%, #87081d 100%);
+  --c-header-today-grad: linear-gradient(180deg, #ed3755 0%, #cf1736 52%, #990b23 100%);
+  --c-header-border: #42020d;
+  --c-header-text: #fff7f8;
+  --c-header-sub: #ffd1d9;
+  --c-stitch: rgba(255, 224, 230, 0.5);
+  --c-today-ring: rgba(255, 206, 122, 0.94);
+  --c-today-glow: rgba(196, 18, 48, 0.42);
+
+  --c-paper-bg: #fdf0f2;
+  --c-paper-line: #f0cfd5;
+  --c-paper-margin: rgba(196, 18, 48, 0.28);
+  --c-card-outer-border: #630817;
+  --c-page-1: #fae0e5;
+  --c-page-2: #9e5461;
+  --c-page-3: #f5d3d9;
+  --c-page-4: #783541;
+
+  --c-lesson-grad: linear-gradient(180deg, #fffdfd 0%, #fdf1f3 54%, #f9dce1 100%);
+  --c-lesson-hover-grad: radial-gradient(ellipse 90% 55% at 50% 100%, rgba(247, 134, 154, 0.4) 0%, transparent 75%), linear-gradient(180deg, #ffffff 0%, #fee8ec 58%, #fad0d8 100%);
+  --c-lesson-border: #d99aa5;
+  --c-ink: #33070f;
+  --c-ink-muted: #783441;
+
+  --c-chip-grad: linear-gradient(180deg, #f7cfd6 0%, #fdebed 100%);
+  --c-chip-border: #cf8c98;
+  --c-chip-text: #470813;
+
+  --c-modal-body: #edd0d6;
+  --c-panel-grad: linear-gradient(180deg, #fffcfc 0%, #fcebef 100%);
+  --c-panel-border: #cf919c;
+  --c-input-bg: linear-gradient(180deg, #f7e1e5 0%, #ffffff 26%, #ffffff 100%);
+  --c-input-border: #b36f7b;
+
+  --c-accent-main: #ad0f29;
+  --c-accent-bright: #C41230;
+  --c-accent-grad: linear-gradient(180deg, #e83553 0%, #C41230 49%, #990b23 50%, #b00f2a 100%);
+  --c-accent-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 194, 204, 0.86) 0%, transparent 74%), linear-gradient(180deg, #f54966 0%, #d61c3b 49%, #a80d27 50%, #bf1330 100%);
+  --c-accent-active-grad: linear-gradient(180deg, #bf1532 0%, #9c0c24 49%, #750618 50%, #8a091e 100%);
+  --c-accent-border: #570412;
+  --c-accent-on-text: #ffffff;
+  --c-parity-even-grad: linear-gradient(180deg, #8f3b5c 0%, #5e1f38 100%);
+
+  --c-sec-btn-grad: linear-gradient(180deg, #fff6f8 0%, #fae3e7 49%, #f0c7cf 50%, #e3b3bc 100%);
+  --c-sec-btn-border: #99525f;
+  --c-sec-btn-text: #360710;
+  --c-sec-hover-grad: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(255, 173, 188, 0.92) 0%, transparent 75%), linear-gradient(180deg, #fff2f5 0%, #ffd9e0 49%, #fab9c5 50%, #f29ead 100%);
+  --c-sec-hover-border: #b5102c;
+  --c-sec-hover-text: #260309;
+  --c-sec-active-grad: linear-gradient(180deg, #fcd4dc 0%, #f5b0bd 49%, #e8899b 50%, #d66b7f 100%);
+  --c-btn-glow: rgba(214, 24, 56, 0.7);
+  --c-progress-grad: linear-gradient(180deg, #ffc2cc 0%, #e63956 45%, #990b23 50%, #C41230 100%);
+}
+
+/* Мини-превью всех 10 новых цветовых схем в Настройках (с живыми орнаментами!) */
+.cp-blue .tp-bar, .cp-copper .tp-bar, .cp-orange .tp-bar, .cp-black .tp-bar, .cp-glacial-white .tp-bar,
+.cp-golden .tp-bar, .cp-coral .tp-bar, .cp-green .tp-bar, .cp-retro .tp-bar, .cp-cherry .tp-bar {
+  background-image: var(--orn-bar), var(--c-bar-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border-bottom: 1px solid var(--c-bar-border);
+}
+
+.cp-blue .tp-body, .cp-copper .tp-body, .cp-orange .tp-body, .cp-black .tp-body, .cp-glacial-white .tp-body,
+.cp-golden .tp-body, .cp-coral .tp-body, .cp-green .tp-body, .cp-retro .tp-body, .cp-cherry .tp-body {
+  background-color: var(--c-bg-base);
+  background-image: var(--orn-bg);
+  background-size: 36px 36px;
+}
+
+.cp-blue .tp-card, .cp-copper .tp-card, .cp-orange .tp-card, .cp-black .tp-card, .cp-glacial-white .tp-card,
+.cp-golden .tp-card, .cp-coral .tp-card, .cp-green .tp-card, .cp-retro .tp-card, .cp-cherry .tp-card {
+  background-color: var(--c-paper-bg);
+  background-image: var(--orn-card);
+  background-size: 28px 28px;
+  border: 1px solid var(--c-card-outer-border);
+  border-top: 7px solid var(--c-accent-main);
+  box-shadow: 0 1px 0 var(--c-page-1), 0 2px 4px rgba(0, 0, 0, 0.34);
+}
+
+/* =====================================================================
+   ЕДИНЫЙ ДВИЖОК ПОЛНОЙ ПЕРЕКРАСКИ И ОРНАМЕНТОВ (ВСЕ ЦВЕТА КРОМЕ FCS CLASSIC)
+   Не оставляет неокрашенных серых/зелёных/голубых участков.
+   Кнопки выхода (.close-orb «✕») сохраняют фирменную красную подсветку.
+   ===================================================================== */
+
+/* 1. Рабочий стол, орнамент фона и скроллбары (fixed убирает обрыв фона при длинной прокрутке + лёгкое затемнение для читаемости) */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) {
+  background-color: var(--c-bg-base);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) body {
+  color: var(--c-ink);
+  background-color: var(--c-bg-base);
+  background-image:
+    linear-gradient(180deg, var(--c-bg-scrim-top, rgba(5, 9, 15, 0.2)) 0%, var(--c-bg-scrim-bot, rgba(4, 7, 12, 0.36)) 100%),
+    var(--orn-bg),
+    radial-gradient(ellipse 88% 70% at 50% 0%, var(--c-bg-vignette-hi) 0%, var(--c-bg-vignette-lo) 100%);
+  background-size: 100% 100%, var(--orn-bg-size), 100% 100%;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: fixed, fixed, fixed;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-swipe-bar,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-swipe-hint {
+  color: var(--c-on-bg-text);
+  text-shadow: var(--c-bar-text-shadow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) ::-webkit-scrollbar-thumb {
+  background: var(--c-sec-btn-grad);
+  border: 1px solid var(--c-sec-btn-border);
+  border-radius: 6px;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) ::-webkit-scrollbar-thumb:hover {
+  background: var(--c-accent-grad);
+  border-color: var(--c-accent-border);
+}
+
+/* 2. Верхняя панель с собственным орнаментом, иконка и LCD-окошки */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .toolbar {
+  background-image: var(--orn-bar), var(--c-bar-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border-bottom: 1px solid var(--c-bar-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 4px 14px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .app-titles h1 {
+  color: var(--c-bar-text);
+  text-shadow: var(--c-bar-text-shadow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .subtitle,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .subtitle-btn {
+  color: var(--c-bar-sub);
+  text-shadow: var(--c-bar-text-shadow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .subtitle-btn:hover {
+  color: var(--c-bar-text);
+  text-decoration-color: currentColor;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .app-icon {
+  border-color: var(--c-accent-border);
+  background: var(--c-accent-grad);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.38),
+    0 2px 6px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .semester-chip,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .live-timer-pill,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .toolbar-att-summary {
+  border-color: var(--c-lcd-border);
+  background: var(--c-lcd-grad);
+  color: var(--c-lcd-text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-sum-line {
+  color: var(--c-lcd-text);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .live-timer-pill.is-live {
+  border-color: var(--c-accent-border);
+  background: var(--c-lcd-live-grad);
+  color: var(--c-lcd-text);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .live-dot {
+  background: var(--c-accent-bright);
+  box-shadow: 0 0 0 2px var(--c-today-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .toolbar-att-summary:hover {
+  border-color: var(--c-sec-hover-border);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 7px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .parity-pill,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-parity-tag {
+  background: var(--c-accent-grad);
+  border-color: var(--c-accent-border);
+  color: var(--c-accent-on-text);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .parity-pill.even,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-parity-tag.even {
+  background: var(--c-parity-even-grad);
+  border-color: var(--c-accent-border);
+  color: #ffffff;
+}
+
+/* 3. Подшапка рабочей области, канавки переключателей и прогресс ДЗ */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .sliding-segment {
+  border-color: var(--c-modal-groove-border);
+  background: var(--c-modal-groove-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .workspace-top-bar .sliding-segment {
+  border-color: var(--c-groove-border);
+  background: var(--c-groove-grad);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.42),
+    0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .view-pill,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .weekday-seg-btn {
+  color: var(--c-groove-text);
+  text-shadow: var(--c-groove-text-shadow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .sliding-segment > button:hover:not(.active) {
+  color: var(--c-bar-text);
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-paper-body .sliding-segment > button:hover:not(.active) {
+  color: var(--c-ink);
+  background: rgba(255, 255, 255, 0.42) !important;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .view-pill.active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .weekday-seg-btn.active {
+  color: var(--c-accent-on-text);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .seg-slider-thumb:not([data-tone]) {
+  border-color: var(--c-accent-border);
+  background: var(--c-accent-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .attendance-buttons .seg-slider-thumb[data-tone="none"] {
+  border-color: var(--c-sec-btn-border);
+  background: var(--c-sec-btn-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-progress-pill {
+  border-color: var(--c-sec-btn-border);
+  background: var(--c-sec-btn-grad);
+  color: var(--c-sec-btn-text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-progress-pill.is-complete {
+  border-color: var(--c-sec-hover-border);
+  background: var(--c-sec-hover-grad);
+  color: var(--c-sec-hover-text);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-progress-track,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-bar-track {
+  border-color: var(--c-panel-border);
+  background: var(--c-chip-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-progress-fill,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-bar-fill:not(.is-sick):not(.is-absent) {
+  background: var(--c-progress-grad);
+}
+
+/* 4. Блокнотные панели дней и карточки самих пар с собственным орнаментом */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-card {
+  border-color: var(--c-card-outer-border);
+  background: var(--c-paper-bg);
+  box-shadow:
+    0 1px 0 var(--c-page-1),
+    0 2px 0 var(--c-page-2),
+    0 3px 0 var(--c-page-3),
+    0 4px 0 var(--c-page-4),
+    0 5px 0 var(--c-page-1),
+    0 6px 0 var(--c-card-outer-border),
+    0 12px 26px rgba(0, 0, 0, 0.44);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-card.is-today {
+  border-color: var(--c-accent-main);
+  outline-color: var(--c-today-ring);
+  box-shadow:
+    0 1px 0 var(--c-page-1),
+    0 2px 0 var(--c-page-2),
+    0 3px 0 var(--c-page-3),
+    0 4px 0 var(--c-page-4),
+    0 0 16px var(--c-today-glow),
+    0 12px 26px rgba(0, 0, 0, 0.46);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-header {
+  color: var(--c-header-text);
+  text-shadow: var(--c-bar-text-shadow);
+  background-image: var(--orn-bar), var(--c-header-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border-bottom-color: var(--c-header-border);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-card.is-today .day-header {
+  background-image: var(--orn-bar), var(--c-header-today-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-card .day-header:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 8px var(--c-today-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-header::before {
+  border-top-color: var(--c-stitch);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-header::after,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-month-head::after {
+  border-bottom-color: var(--c-stitch);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-date {
+  color: var(--c-header-sub);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-body {
+  background-color: var(--c-paper-bg);
+  background-image:
+    var(--orn-card),
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 16px,
+      var(--c-paper-margin) 16px,
+      var(--c-paper-margin) 17px,
+      transparent 17px,
+      transparent 19px,
+      var(--c-paper-margin) 19px,
+      var(--c-paper-margin) 20px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 27px,
+      var(--c-paper-line) 28px
+    );
+  background-size: var(--orn-card-size), 100% 100%, auto;
+  background-repeat: repeat, no-repeat, repeat;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-card {
+  border-color: var(--c-lesson-border);
+  background: var(--c-lesson-grad);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 2px 5px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-card:hover {
+  border-color: var(--c-sec-hover-border);
+  background: var(--c-lesson-hover-grad);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 10px var(--c-btn-glow),
+    0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-card.is-live-now {
+  border-color: var(--c-accent-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 0 0 2px var(--c-today-glow),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-live-badge {
+  color: var(--c-chip-text);
+  background: var(--c-chip-grad);
+  border-color: var(--c-accent-bright);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-live-progress {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-live-progress-fill {
+  background: var(--c-accent-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-subject {
+  color: var(--c-ink);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-details {
+  color: var(--c-ink-muted);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-time,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-due {
+  border-color: var(--c-chip-border);
+  background: var(--c-chip-grad);
+  color: var(--c-chip-text);
+  text-shadow: none;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-gap-card,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day-box {
+  border-color: var(--c-lesson-border);
+  background: var(--c-chip-grad);
+  color: var(--c-ink-muted);
+  text-shadow: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-gap-time {
+  background: rgba(0, 0, 0, 0.07);
+  color: var(--c-ink);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .lesson-gap-label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day-title {
+  color: var(--c-ink);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day-sub,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-inline-hw-empty,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-empty {
+  color: var(--c-ink-muted);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-inline-hw {
+  border-color: var(--c-panel-border);
+  background: var(--c-chip-grad);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-inline-hw-head {
+  color: var(--c-ink);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-inline-hw-item,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-item,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .task-row,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .cat-chip,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .link-chip,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-deadline-row,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .search-hit-item {
+  border-color: var(--c-lesson-border);
+  background: var(--c-lesson-grad);
+  color: var(--c-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.09);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-inline-hw-item:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-item:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .task-row:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .cat-chip:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .link-chip:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .search-hit-item:hover {
+  border-color: var(--c-sec-hover-border);
+  background: var(--c-sec-hover-grad);
+  color: var(--c-sec-hover-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 7px var(--c-btn-glow);
+}
+
+/* 5. Месячный календарь с орнаментами */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-weekday-head {
+  color: var(--c-header-text);
+  text-shadow: var(--c-bar-text-shadow);
+  background-image: var(--orn-bar), var(--c-header-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border-color: var(--c-header-border);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-cell {
+  border-color: var(--c-card-outer-border);
+  background-color: var(--c-paper-bg);
+  background-image: var(--orn-card), linear-gradient(180deg, var(--c-paper-bg) 0%, var(--c-page-1) 100%);
+  background-size: var(--orn-card-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-cell.is-sunday {
+  background-image: var(--orn-card), linear-gradient(180deg, var(--c-page-1) 0%, var(--c-page-3) 100%);
+  background-size: var(--orn-card-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-cell.is-other-month {
+  opacity: 0.56;
+  background-image: none;
+  background-color: var(--c-page-3);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-cell:hover {
+  border-color: var(--c-sec-hover-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 8px var(--c-btn-glow), 0 5px 12px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-cell.is-today {
+  border-color: var(--c-accent-main);
+  outline-color: var(--c-today-ring);
+  box-shadow: 0 0 12px var(--c-today-glow), 0 4px 12px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-day-num {
+  color: var(--c-ink);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-cell.is-today .month-day-num {
+  background: var(--c-accent-grad);
+  color: var(--c-accent-on-text);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-lesson-chip {
+  border-color: var(--c-lesson-border);
+  border-left-color: var(--c-accent-bright);
+  background: var(--c-lesson-grad);
+  color: var(--c-ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -8px 10px -5px rgba(255, 255, 255, 0),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-chip-time {
+  color: var(--c-ink-muted);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-lesson-chip:hover {
+  border-color: var(--c-sec-hover-border);
+  color: var(--c-sec-hover-text);
+  background: var(--c-lesson-grad);
+  filter: brightness(1.05) saturate(1.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -8px 12px -4px var(--c-btn-glow),
+    0 0 7px var(--c-btn-glow);
+}
+
+/* 6. Модальные окна, вкладки, панели, таблицы, меню и Учебный график РТА */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-backdrop {
+  background: rgba(8, 12, 18, 0.64);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .skeuo-modal {
+  border-color: var(--c-header-border);
+  background: var(--c-paper-bg);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-leather-header {
+  color: var(--c-header-text);
+  text-shadow: var(--c-bar-text-shadow);
+  background-image: var(--orn-bar), var(--c-header-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border-bottom-color: var(--c-header-border);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-leather-header::before {
+  border-top-color: var(--c-stitch);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-leather-header::after {
+  border-bottom-color: var(--c-stitch);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-meta {
+  color: var(--c-header-sub);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-tabs-bar {
+  background: var(--c-modal-groove-grad);
+  border-bottom-color: var(--c-modal-groove-border);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .tab-btn {
+  border-color: var(--c-sec-btn-border);
+  background: var(--c-sec-btn-grad);
+  color: var(--c-sec-btn-text);
+  text-shadow: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 0 0 rgba(0, 0, 0, 0);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .tab-btn:hover:not(.active) {
+  border-color: var(--c-sec-hover-border);
+  background: var(--c-sec-btn-grad);
+  filter: brightness(1.06) saturate(1.1);
+  color: var(--c-sec-hover-text);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 14px -4px var(--c-btn-glow),
+    0 0 9px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .tab-btn.active {
+  background: var(--c-panel-grad);
+  color: var(--c-ink);
+  border-color: var(--c-panel-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 -1px 4px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-paper-body {
+  background-color: var(--c-modal-body);
+  background-image: var(--orn-bg);
+  background-size: var(--orn-bg-size);
+  background-repeat: repeat;
+  color: var(--c-ink);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .inset-panel,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-section,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .semester-bounds-bar,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-import-box,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-emoji-collapse,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .editor-accordion,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .tasks-group {
+  border-color: var(--c-panel-border);
+  background: var(--c-panel-grad);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 2px 5px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .panel-label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-section-title,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .field-caption,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .form-grid > label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .grow-label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-group-label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-controls-grid label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .theme-card-info strong,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-sem-lines strong,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .task-row-text,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .semester-bounds-title strong,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-import-title-wrap strong {
+  color: var(--c-ink);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .helper-note,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .theme-card-info span,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .settings-hint,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .scale-bound,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .attendance-stats,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .semester-bounds-title span,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-import-sub,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .search-hit-sub,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .search-section-title,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-kpi-label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-bar-val,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .task-row-meta,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-sem-lines span,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .settings-ac-profile-text {
+  color: var(--c-ink-muted);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .task-subject-jump,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-import-status:not(.is-error),
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-import-meta,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-kpi-val {
+  color: var(--c-ink);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .modal-att-extra,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .date-override-bar,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .settings-ac-profile-row,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-controls-foot {
+  border-top-color: var(--c-panel-border);
+  box-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-emoji-summary,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .accordion-summary,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .tasks-group-head:not(.grp-overdue):not(.grp-soon):not(.grp-week):not(.grp-repeat) {
+  background: var(--c-sec-btn-grad);
+  color: var(--c-sec-btn-text);
+  border-bottom-color: var(--c-panel-border);
+  text-shadow: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 0 0 rgba(0, 0, 0, 0);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-emoji-summary:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .accordion-summary:hover {
+  color: var(--c-sec-hover-text);
+  background: var(--c-sec-btn-grad);
+  filter: brightness(1.06) saturate(1.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 14px -4px var(--c-btn-glow),
+    0 0 8px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .notes-accordion-body,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-adv-body,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-lesson-form {
+  background: var(--c-panel-grad);
+  border-top-color: var(--c-panel-border);
+}
+
+/* Поля ввода, селекты, ползунки, чекбоксы */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) input.skeuo-input,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) textarea.skeuo-input,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .global-search-input {
+  border-color: var(--c-input-border);
+  background: var(--c-input-bg);
+  color: var(--c-ink);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) select.skeuo-input {
+  border-color: var(--c-sec-btn-border);
+  background-color: var(--c-paper-bg);
+  background-image: var(--c-sec-btn-grad);
+  color: var(--c-sec-btn-text);
+  text-shadow: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) select.skeuo-input:hover {
+  border-color: var(--c-sec-hover-border);
+  background-image: var(--c-sec-btn-grad);
+  filter: brightness(1.06) saturate(1.1);
+  color: var(--c-sec-hover-text);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 14px -4px var(--c-btn-glow),
+    0 0 9px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) select.skeuo-input option {
+  background-color: var(--c-paper-bg);
+  color: var(--c-ink);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) input.skeuo-input:focus,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) textarea.skeuo-input:focus,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) select.skeuo-input:focus,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .global-search-input:focus {
+  border-color: var(--c-sec-hover-border);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.14),
+    0 0 0 2px var(--c-today-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) input[type="checkbox"] {
+  accent-color: var(--c-accent-main);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) input[type="date"]::-webkit-calendar-picker-indicator {
+  border-color: var(--c-sec-btn-border);
+  background-color: var(--c-page-1);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  border-color: var(--c-sec-hover-border);
+  background-color: var(--c-page-3);
+  box-shadow: 0 0 5px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .scale-slider {
+  border-color: var(--c-panel-border);
+  background: var(--c-modal-groove-grad);
+  accent-color: var(--c-accent-main);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .scale-slider::-webkit-slider-thumb {
+  border-color: var(--c-sec-btn-border);
+  background: var(--c-sec-btn-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .scale-slider::-webkit-slider-thumb:hover {
+  border-color: var(--c-sec-hover-border);
+  background: var(--c-sec-hover-grad);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 0 7px var(--c-btn-glow);
+}
+
+/* Таблицы, поиск, меню, тосты, статистика и Учебный график */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .batch-table-wrap,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-preview-wrap,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-matrix-wrap {
+  border-color: var(--c-panel-border);
+  background: var(--c-paper-bg);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .batch-table th,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-preview-table th,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-matrix-table thead th {
+  background: var(--c-sec-btn-grad);
+  border-color: var(--c-panel-border);
+  color: var(--c-sec-btn-text);
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .batch-table td,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-preview-table td,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-matrix-table td {
+  border-color: var(--c-paper-line);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-sticky-col {
+  background: var(--c-panel-grad);
+  color: var(--c-ink);
+  border-right: 2px solid var(--c-panel-border) !important;
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-matrix-table tbody tr:hover .ac-sticky-col,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-matrix-table tbody tr.is-selected-row .ac-sticky-col {
+  background: var(--c-sec-hover-grad);
+  color: var(--c-sec-hover-text);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-kpi-card {
+  border-color: var(--c-panel-border);
+  border-top: 3px solid var(--c-accent-bright);
+  background: var(--c-lesson-grad);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .search-modal-head,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-controls-panel {
+  background-image: var(--orn-bar), var(--c-bar-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border-color: var(--c-bar-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-controls-panel .ac-controls-grid label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-controls-panel .ac-note-inline {
+  color: var(--c-bar-text);
+  text-shadow: var(--c-bar-text-shadow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-sem-card {
+  border-color: var(--c-panel-border);
+  border-top: 4px solid var(--c-accent-main);
+  background: var(--c-lesson-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-sem-card.is-active-term {
+  border-color: var(--c-accent-bright);
+  border-top: 4px solid var(--c-accent-bright);
+  box-shadow: 0 0 0 1px var(--c-today-glow), 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-sem-lines > div {
+  border-bottom-color: var(--c-paper-line);
+  box-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-month-group {
+  border-color: var(--c-card-outer-border);
+  background: var(--c-modal-groove-grad);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-month-head {
+  color: var(--c-header-text);
+  text-shadow: var(--c-bar-text-shadow);
+  background-image: var(--orn-bar), var(--c-header-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border-bottom-color: var(--c-header-border);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-apply-bar {
+  border-color: var(--c-panel-border);
+  background: var(--c-chip-grad);
+  box-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-legend-grid {
+  background-color: var(--c-paper-bg);
+  background-image: repeating-linear-gradient(180deg, transparent 0px, transparent 31px, var(--c-paper-line) 32px);
+  border-top-color: var(--c-panel-border);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-period-banner:not(.cat-credit):not(.cat-exam):not(.cat-christmas):not(.cat-holiday):not(.cat-practice):not(.cat-gia) {
+  border-color: var(--c-card-outer-border);
+  background: var(--c-lesson-grad);
+  color: var(--c-ink);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-menu,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .context-menu,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-dropdown {
+  border-color: var(--c-card-outer-border);
+  background: var(--c-panel-grad);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    0 14px 32px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-divider {
+  background: linear-gradient(90deg, transparent, var(--c-panel-border), transparent);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-group-header {
+  color: var(--c-chip-text);
+  background: var(--c-chip-grad);
+  border-color: var(--c-panel-border);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .view-toast,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .undo-toast,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .flyby-ticker {
+  border-color: var(--c-header-border);
+  background-image: var(--orn-bar), var(--c-header-grad);
+  background-size: var(--orn-bar-size), 100% 100%;
+  background-repeat: repeat, no-repeat;
+  color: var(--c-header-text);
+  text-shadow: var(--c-bar-text-shadow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .flyby-item.current {
+  background: var(--c-accent-grad);
+  border-color: var(--c-stitch);
+  color: var(--c-accent-on-text);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .notif-banner {
+  border-color: var(--c-accent-main);
+  background: var(--c-panel-grad);
+  color: var(--c-ink);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .needs-mini-badge,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-repeat-badge,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .settings-current-pill,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .docx-parity-tag,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .difficulty-verdict:not(.lvl-4):not(.lvl-5) {
+  border-color: var(--c-chip-border);
+  background: var(--c-chip-grad);
+  color: var(--c-chip-text);
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-dot.unmarked {
+  border-color: var(--c-chip-border);
+  background: var(--c-chip-grad);
+  color: var(--c-ink-muted);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-dot.unmarked:hover {
+  border-color: var(--c-sec-hover-border);
+  background: var(--c-sec-hover-grad);
+  color: var(--c-sec-hover-text);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .emoji-preview-box {
+  border-color: var(--c-panel-border);
+  background: var(--c-lesson-grad);
+}
+
+/* 7. ВСЕ КНОПКИ И ПОДСВЕТКИ В ЦВЕТ СХЕМЫ (КРОМЕ КНОПКИ ВЫЙТИ .close-orb!)
+   Единая плавная 3-слойная тень (внутренний кант + внутреннее нижнее свечение + внешнее свечение)
+   и плавный filter вместо резкой подмены градиента — ни одна кнопка не «вспыхивает» мгновенно. */
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .aqua-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .metal-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .seg-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .header-orb,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-add-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day-add-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .undo-toast-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .emoji-pick-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-item-repeat-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .batch-check-label,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .star-choice-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .tab-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .theme-card,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-item,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ctx-item,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-item,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .accordion-summary,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .edit-emoji-summary,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .month-lesson-chip,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .search-hit-item,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) select.skeuo-input {
+  transition:
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    filter 0.22s ease,
+    background-color 0.22s ease,
+    color 0.18s ease,
+    transform 0.14s ease;
+}
+
+/* Вторичные и управляющие кнопки — базовое состояние (3 слота тени для плавной интерполяции) */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .segmented-control {
+  border-color: var(--c-sec-btn-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .metal-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .seg-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .header-orb,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day-add-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .emoji-pick-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-item-repeat-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .batch-check-label {
+  border-color: var(--c-sec-btn-border);
+  color: var(--c-sec-btn-text);
+  text-shadow: none;
+  background: var(--c-sec-btn-grad);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.62),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* Кнопки внутри слайдеров (сложность и посещаемость) сохраняют контрастный белый текст на цветном ползунке */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .star-choice-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-btn {
+  color: var(--c-modal-groove-text);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-btn.att-absent.active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-btn.att-sick.active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .star-choice-btn.active {
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .att-btn.att-clear.active {
+  color: var(--c-sec-btn-text);
+  text-shadow: none;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .seg-btn {
+  border-right-color: var(--c-sec-btn-border);
+}
+
+/* Плавная подсветка внутри и снаружи для всех вторичных кнопок (кроме .close-orb!) */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .metal-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .seg-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .header-orb:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day-add-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .emoji-pick-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-item-repeat-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .batch-check-label:hover {
+  border-color: var(--c-sec-hover-border);
+  color: var(--c-sec-hover-text);
+  background: var(--c-sec-btn-grad);
+  filter: brightness(1.06) saturate(1.12);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 -11px 15px -4px var(--c-btn-glow),
+    0 0 10px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .metal-btn:active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .seg-btn:active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-btn:active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .header-orb:active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .empty-day-add-btn:active {
+  border-color: var(--c-sec-hover-border);
+  color: var(--c-sec-hover-text);
+  filter: brightness(0.95);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.38),
+    inset 0 -6px 10px -4px var(--c-btn-glow),
+    0 0 4px var(--c-btn-glow);
+}
+
+/* Пункты меню и автодополнения — тоже с плавным внутренним и внешним свечением */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-item,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ctx-item:not(.ctx-danger),
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-item {
+  color: var(--c-ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 0 0 rgba(0, 0, 0, 0);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .kebab-item:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ctx-item:not(.ctx-danger):hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-item:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .ac-item.active {
+  border-color: var(--c-sec-hover-border);
+  color: var(--c-sec-hover-text);
+  background: transparent;
+  background-color: var(--c-today-glow);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78),
+    inset 0 -10px 14px -4px var(--c-btn-glow),
+    0 0 8px var(--c-btn-glow);
+}
+
+/* Главные акцентные и активные кнопки (свечение внутри + снаружи, плавное без рывка) */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .aqua-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .undo-toast-btn,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .scale-preset-btn.active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-item-repeat-btn.active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .emoji-pick-btn.active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .star-choice-btn.active {
+  border-color: var(--c-accent-border);
+  color: var(--c-accent-on-text);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.52);
+  background: var(--c-accent-grad);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.52),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 1px 2px rgba(0, 0, 0, 0.26);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-repeat-toggle.active {
+  border-color: var(--c-accent-border) !important;
+  color: var(--c-accent-on-text) !important;
+  background: var(--c-accent-grad) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.56),
+    inset 0 -8px 12px -4px rgba(255, 255, 255, 0.25),
+    0 0 8px var(--c-btn-glow) !important;
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .aqua-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .undo-toast-btn:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .scale-preset-btn.active:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .hw-item-repeat-btn.active:hover,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .emoji-pick-btn.active:hover {
+  border-color: var(--c-accent-border);
+  background: var(--c-accent-grad);
+  filter: brightness(1.1) saturate(1.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.88),
+    inset 0 -11px 16px -3px rgba(255, 255, 255, 0.58),
+    0 0 11px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .aqua-btn:active,
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .undo-toast-btn:active {
+  border-color: var(--c-accent-border);
+  filter: brightness(0.92);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    0 0 3px var(--c-btn-glow);
+}
+
+/* Кнопка «+» в шапке каждого дня — тоже плавное свечение внутри и снаружи */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-add-btn {
+  border-color: var(--c-header-border);
+  color: var(--c-header-text);
+  text-shadow: var(--c-bar-text-shadow);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(0, 0, 0, 0.2) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36),
+    inset 0 -8px 10px -5px rgba(255, 255, 255, 0),
+    0 1px 2px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .day-add-btn:hover {
+  border-color: var(--c-stitch);
+  color: var(--c-header-text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(0, 0, 0, 0.2) 100%);
+  filter: brightness(1.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -9px 12px -3px var(--c-btn-glow),
+    0 0 10px var(--c-btn-glow);
+}
+
+/* Карточки выбора цветовых схем в Настройках */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .theme-card {
+  border-color: var(--c-lesson-border);
+  background: var(--c-lesson-grad);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .theme-card:hover {
+  border-color: var(--c-sec-hover-border);
+  background: var(--c-lesson-grad);
+  filter: brightness(1.04) saturate(1.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 16px -4px var(--c-btn-glow),
+    0 0 10px var(--c-btn-glow);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .theme-card.active {
+  border: 2px solid var(--c-accent-bright);
+  background: var(--c-lesson-grad);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 16px -4px var(--c-btn-glow),
+    0 0 10px var(--c-btn-glow);
+}
+
+/* 8. Специальная доводка контраста для Obsidian Nocturne (Black #1a1a1a) и Boreal Frostglass (Glacial White #EBF4FA) */
+html[data-theme="ios-old"][data-color="black"] .semester-chip,
+html[data-theme="ios-old"][data-color="black"] .live-timer-pill,
+html[data-theme="ios-old"][data-color="black"] .toolbar-att-summary {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85);
+}
+
+html[data-theme="ios-old"][data-color="black"] .att-sum-absent strong {
+  color: #ff7a7a;
+}
+
+html[data-theme="ios-old"][data-color="black"] .att-sum-sick strong {
+  color: #ffd166;
+}
+
+html[data-theme="ios-old"][data-color="black"] .hw-progress-pill,
+html[data-theme="ios-old"][data-color="black"] .lesson-card:not(:hover),
+html[data-theme="ios-old"][data-color="black"] .inset-panel,
+html[data-theme="ios-old"][data-color="black"] .edit-section,
+html[data-theme="ios-old"][data-color="black"] .semester-bounds-bar,
+html[data-theme="ios-old"][data-color="black"] .docx-import-box,
+html[data-theme="ios-old"][data-color="black"] .edit-emoji-collapse,
+html[data-theme="ios-old"][data-color="black"] .editor-accordion,
+html[data-theme="ios-old"][data-color="black"] .tasks-group,
+html[data-theme="ios-old"][data-color="black"] .month-cell:not(:hover),
+html[data-theme="ios-old"][data-color="black"] .theme-card:not(:hover):not(.active),
+html[data-theme="ios-old"][data-color="black"] .metal-btn:not(:hover),
+html[data-theme="ios-old"][data-color="black"] .seg-btn:not(:hover),
+html[data-theme="ios-old"][data-color="black"] .kebab-btn:not(:hover),
+html[data-theme="ios-old"][data-color="black"] .header-orb:not(:hover),
+html[data-theme="ios-old"][data-color="black"] .empty-day-add-btn:not(:hover),
+html[data-theme="ios-old"][data-color="black"] .emoji-pick-btn:not(:hover):not(.active),
+html[data-theme="ios-old"][data-color="black"] .star-choice-btn:not(:hover):not(.active),
+html[data-theme="ios-old"][data-color="black"] .att-btn:not(:hover):not(.active) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 -10px 14px -6px rgba(255, 255, 255, 0),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme="ios-old"][data-color="black"] .lesson-card.is-cancelled {
+  background: linear-gradient(180deg, #22252b 0%, #191b20 100%);
+}
+
+html[data-theme="ios-old"][data-color="black"] .attendance-buttons .att-btn.att-clear.active {
+  color: #f0f4fa;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8);
+}
+
+html[data-theme="ios-old"][data-color="black"] .info-modal kbd {
+  background: #16181d;
+  border-color: #49505e;
+  color: #eef2f8;
+}
+
+html[data-theme="ios-old"][data-color="black"] .hw-del-btn {
+  color: #ff8080;
+}
+
+html[data-theme="ios-old"][data-color="black"] .hw-del-btn:hover {
+  background: rgba(235, 72, 72, 0.22);
+}
+
+html[data-theme="ios-old"][data-color="black"] .kebab-item:hover,
+html[data-theme="ios-old"][data-color="black"] .ctx-item:not(.ctx-danger):hover,
+html[data-theme="ios-old"][data-color="black"] .ac-item:hover,
+html[data-theme="ios-old"][data-color="black"] .ac-item.active {
+  background-color: rgba(188, 206, 238, 0.2);
+}
+
+html[data-theme="ios-old"][data-color="black"] .ctx-item.ctx-danger {
+  color: #ff8585;
+}
+
+html[data-theme="ios-old"][data-color="black"] .ctx-item.ctx-danger:hover {
+  border-color: #c93b34;
+  background: rgba(205, 48, 40, 0.28);
+  color: #ffd6d6;
+}
+
+html[data-theme="ios-old"][data-color="glacial-white"] .modal-emoji-badge {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(168, 206, 235, 0.45) 100%);
+  border-color: rgba(88, 142, 186, 0.55);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(24, 68, 108, 0.18);
+}
+
+html[data-theme="ios-old"][data-color="glacial-white"] .edit-preview-token {
+  background: rgba(66, 146, 214, 0.18);
+  border-color: rgba(45, 122, 184, 0.65);
+  color: #0c2b47;
+}
+
+html[data-theme="ios-old"][data-color="glacial-white"] .edit-preview-token.is-name {
+  background: rgba(45, 122, 184, 0.26);
+  border-color: #2d7ab8;
+  color: #071e33;
+}
+
+/* Проброс базовых CSS-переменных текста/бумаги и ссылок для всех цветовых схем */
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) {
+  --ink: var(--c-ink);
+  --ink-muted: var(--c-ink-muted);
+  --paper-bg: var(--c-paper-bg);
+  --paper-line: var(--c-paper-line);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .link-chip a {
+  color: var(--c-accent-main);
+}
+
+html[data-theme="ios-old"][data-color="black"] .link-chip a {
+  color: #9dc2ff;
+}
+
+html[data-theme="ios-old"][data-color="black"] .override-room-badge {
+  color: #ffc266;
+}
+
+/* 5-блочный индикатор сложности предметов в Статистике (цвет под тему) */
+.stats-diff-segments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+
+.stats-diff-seg {
+  display: block;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #969696;
+  background: linear-gradient(180deg, #efefef 0%, #dfdfdf 48%, #d2d2d2 50%, #e6e6e6 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.stats-diff-seg.is-filled {
+  border-color: #1c6e1b;
+  background: linear-gradient(180deg, #b5f7b8 0%, #63e36b 45%, #06b025 50%, #24d43c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset -1px 0 0 rgba(0, 95, 15, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-diff-seg {
+  border-color: var(--c-panel-border);
+  background: var(--c-chip-grad);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+html[data-theme="ios-old"][data-color]:not([data-color="fcs-classic"]) .stats-diff-seg.is-filled {
+  border-color: var(--c-accent-border);
+  background: var(--c-progress-grad);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Модалка лицензии и авторских прав (F6 + F7) */
+.license-notice-box {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(120, 130, 145, 0.14);
+  border: 1px solid rgba(120, 130, 145, 0.3);
+  color: var(--ink);
+  user-select: text;
+}
+
+.license-summary-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-muted);
 }

@@ -25,9 +25,14 @@ fn load_diary_from_path(path: &Path) -> Result<String, String> {
     Ok(String::new())
 }
 
+const MAX_DIARY_PAYLOAD_BYTES: usize = 20 * 1024 * 1024;
+
 fn save_diary_to_path(path: &Path, data: &str) -> Result<(), String> {
     if data.trim().is_empty() {
         return Err("Refusing to write empty diary payload".to_string());
+    }
+    if data.len() > MAX_DIARY_PAYLOAD_BYTES {
+        return Err("Diary payload exceeds maximum allowed size".to_string());
     }
     serde_json::from_str::<serde_json::Value>(data)
         .map_err(|e| format!("Invalid diary JSON payload: {}", e))?;
@@ -48,9 +53,16 @@ fn save_diary_to_path(path: &Path, data: &str) -> Result<(), String> {
     if let Err(rename_err) = fs::rename(&tmp_path, path) {
         // On Windows, fs::rename may fail if destination exists; remove & retry
         if path.exists() {
-            fs::remove_file(path).map_err(|e| format!("{} (after {})", e, rename_err))?;
-            fs::rename(&tmp_path, path).map_err(|e| e.to_string())?;
+            if let Err(rm_err) = fs::remove_file(path) {
+                let _ = fs::remove_file(&tmp_path);
+                return Err(format!("{} (after {})", rm_err, rename_err));
+            }
+            if let Err(retry_err) = fs::rename(&tmp_path, path) {
+                let _ = fs::remove_file(&tmp_path);
+                return Err(retry_err.to_string());
+            }
         } else {
+            let _ = fs::remove_file(&tmp_path);
             return Err(rename_err.to_string());
         }
     }
